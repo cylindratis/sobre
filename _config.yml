@@ -1,6 +1,7 @@
 name: sobre.
 description:
-baseurl: "https://cylindratis.github.io/sobre/" # Isso diz ao Jekyll que seu site vive nessa subpasta
+url: "https://cylindratis.github.io"   # domínio base
+baseurl: "/sobre"                       # subpasta do GitHub Pages
 theme: minima
 permalink: /:categories/:year/:month/:day/:title/
 collections:

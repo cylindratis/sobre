@@ -118,14 +118,14 @@ layout: null
 
         /* Estado "Rolado" (Encaixa no Header) */
         #typewriter-wrapper.scrolled {
-            top: 1.5rem; /* py-6 */
+            top: 0.75rem; /* py-3 */
             transform: translateY(0);
             font-size: 1.5rem; /* text-2xl */
             left: 1.5rem; /* px-6 */
             pointer-events: auto;
         }
         @media (min-width: 768px) {
-            #typewriter-wrapper.scrolled { left: 3rem; top: 1.5rem; }
+            #typewriter-wrapper.scrolled { left: 3rem; top: 0.75rem; }
         }
 
         /* Estado "Fim da Página" (Encaixa no Rodapé) */
@@ -145,354 +145,743 @@ layout: null
 
 
 
-        /* Supercards em estilo editorial horizontal */
-        .supercards-section {
-            padding-inline: 1.25rem;
-        }
+        /* ══════════════════════════════════════════════
+           BIBLIOTECA — Expanding Panels (Pangram style)
+           Hover abre o painel; bege-quente fixo
+        ══════════════════════════════════════════════ */
 
-        .supercards-frame {
-            width: 100%;
-            min-height: calc(100vh - 2rem);
-            border: 0;
-            background: transparent;
-            overflow: visible;
+        .lib-section {
+            --lib-bg:     var(--bg);
+            --lib-ink:    var(--on-bg);
+            --lib-muted:  var(--on-surface-var);
+            --lib-border: var(--outline-var);
             position: relative;
-            box-shadow: none;
-        }
-
-        .supercards-header {
-            position: absolute;
-            top: 1.25rem;
-            left: 1.5rem;
-            right: 1.5rem;
-            z-index: 20;
+            z-index: 10;
+            width: 100%;
+            height: 100vh;
+            background: var(--lib-bg);
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            pointer-events: none;
+            flex-direction: column;
+            overflow: hidden;
+            /* Espaço para a navbar fixa (altura ~3rem com py-3) */
+            padding-top: 3rem;
+            box-sizing: border-box;
         }
 
-        .supercards-kicker {
+        /* Barra superior */
+        .lib-bar {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.75rem;
+            border-bottom: 1px solid var(--lib-border);
+            background: var(--lib-bg);
+            z-index: 20;
+        }
+        @media (min-width: 768px) { .lib-bar { padding: 1.1rem 3rem; } }
+
+        .lib-kicker {
             font-family: 'Geist Mono', monospace;
-            font-size: 0.68rem;
+            font-size: 0.62rem;
             text-transform: uppercase;
-            letter-spacing: 0.18em;
-            color: var(--on-surface-var);
+            letter-spacing: 0.24em;
+            color: var(--lib-ink);
             display: inline-flex;
             align-items: center;
             gap: 0.55rem;
         }
-
-        .supercards-kicker::before {
-            content: "";
-            width: 0.45rem;
-            height: 0.45rem;
-            border-radius: 999px;
-            background: var(--primary);
-            box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--primary) 13%, transparent);
+        .lib-kicker::before {
+            content: '';
+            width: 0.38rem; height: 0.38rem;
+            border-radius: 50%;
+            background: var(--lib-ink);
+            flex-shrink: 0;
         }
-
-        .supercards-count {
+        .lib-counter {
             font-family: 'Geist Mono', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 0.16em;
+            font-size: 0.58rem;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
-            color: color-mix(in srgb, var(--on-surface-var) 78%, transparent);
+            color: var(--lib-muted);
+            user-select: none;
         }
 
-        .supercards-carousel {
-            height: 100%;
-            min-height: calc(100vh - 2rem);
+        /* Container dos painéis */
+        .lib-panels {
+            flex: 1;
             display: flex;
-            align-items: stretch;
-            gap: 1rem;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            padding: 2.8rem 1.25rem 5rem;
-        }
-
-        .supercard-item {
-            scroll-snap-align: center;
-            flex: 0 0 min(86vw, 1120px);
-            min-height: 68vh;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            border: 1px solid color-mix(in srgb, var(--on-surface-var) 34%, transparent);
-            background: var(--surface);
+            flex-direction: row;
             overflow: hidden;
-            position: relative;
-            transition: transform 0.45s ease, border-color 0.3s ease, background-color 0.3s ease;
         }
 
-        .supercard-item:hover {
-            transform: translateY(-4px);
-            border-color: color-mix(in srgb, var(--primary) 65%, transparent);
-        }
-
-        .supercard-media {
-            min-height: 36vh;
+        /* Painel individual */
+        .lib-panel {
             position: relative;
+            flex: 1;
             overflow: hidden;
-            background: var(--surface-container-lowest);
+            border-right: 1px solid var(--lib-border);
+            cursor: pointer;
+            transition: flex 0.8s cubic-bezier(0.77, 0, 0.175, 1);
         }
+        .lib-panel:last-child { border-right: none; }
+        .lib-panel.is-open { flex: 5.5; }
 
-        .supercard-media img {
-            width: 100%;
-            height: 100%;
+        /* Imagem de fundo */
+        .lib-panel-img {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .lib-panel-img img {
+            width: 100%; height: 100%;
             object-fit: cover;
             filter: grayscale(1);
-            opacity: 0.82;
-            transition: transform 0.8s ease, filter 0.8s ease, opacity 0.8s ease;
+            opacity: 0.15;
+            transition: filter 0.75s ease, opacity 0.75s ease,
+                        transform 1s cubic-bezier(0.25,1,0.5,1);
+        }
+        .lib-panel.is-open .lib-panel-img img {
+            filter: grayscale(0.08);
+            opacity: 0.88;
+            transform: scale(1.04);
         }
 
-        .supercard-item:hover .supercard-media img {
-            transform: scale(1.045);
-            filter: grayscale(0);
-            opacity: 1;
-        }
-
-        .supercard-number {
+        /* Gradient de leitura no painel aberto — usa a cor do tema */
+        .lib-panel-img::after {
+            content: '';
             position: absolute;
-            left: 1.25rem;
-            bottom: 1.1rem;
+            inset: 0;
+            background: linear-gradient(
+                to right,
+                transparent 20%,
+                var(--bg) 96%
+            );
+            opacity: 0;
+            transition: opacity 0.65s ease;
+        }
+        .lib-panel.is-open .lib-panel-img::after { opacity: 1; }
+
+        /* Label colapsado: número + título rotacionado */
+        .lib-panel-label {
+            position: absolute;
+            inset: 0;
             z-index: 2;
-            font-family: 'Geist Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.16em;
-            color: #fff;
-            background: rgb(0 0 0 / 0.38);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 0.45rem 0.65rem;
-        }
-
-        .supercard-copy {
-            padding: 1.5rem 1.45rem 1.65rem;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 1.25rem;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
         }
-
-        .supercard-date {
-            font-family: 'Geist Mono', monospace;
-            font-size: 0.68rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--on-surface-var);
-            margin-bottom: 0.9rem;
+        .lib-panel.is-open .lib-panel-label {
+            opacity: 0;
+            pointer-events: none;
         }
-
-        .supercard-title {
+        .lib-label-num {
             font-family: 'Junicode Condensed', serif;
-            font-size: clamp(2.35rem, 5.6vw, 5.8rem);
-            line-height: 0.9;
-            letter-spacing: -0.055em;
+            font-size: clamp(2rem, 4vw, 4.5rem);
             font-weight: 800;
-            color: var(--on-bg);
-            max-width: 15ch;
-            margin-bottom: 0.95rem;
+            line-height: 1;
+            letter-spacing: -0.05em;
+            color: var(--lib-ink);
+            opacity: 0.28;
+        }
+        .lib-label-title {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--lib-ink);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            max-height: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            opacity: 0.7;
         }
 
-        .supercard-excerpt {
-            font-family: 'Geist', sans-serif;
-            font-size: clamp(0.92rem, 1.05vw, 1.08rem);
-            line-height: 1.45;
-            color: var(--on-surface-var);
-            max-width: 58ch;
-        }
-
-        .supercard-footer {
+        /* Conteúdo expandido */
+        .lib-panel-content {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
-            gap: 0.85rem;
+            justify-content: flex-end;
+            padding: 2rem 2.2rem 2.5rem;
+            opacity: 0;
+            transform: translateX(18px);
+            transition: opacity 0.42s ease 0.18s,
+                        transform 0.52s cubic-bezier(0.25,1,0.5,1) 0.12s;
+            pointer-events: none;
+        }
+        .lib-panel.is-open .lib-panel-content {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+        @media (min-width: 1024px) {
+            .lib-panel-content { padding: 2.8rem 3rem 3.2rem; }
         }
 
-        .supercard-author {
+        .lib-content-meta {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--lib-muted);
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .lib-content-title {
             font-family: 'Junicode Condensed', serif;
-            font-size: 1rem;
-            line-height: 1.05;
+            font-size: clamp(2.2rem, 3.8vw, 5rem);
+            font-weight: 800;
+            line-height: 0.88;
+            letter-spacing: -0.055em;
+            color: var(--lib-ink);
+            max-width: 13ch;
+            margin-bottom: 1.1rem;
+        }
+        .lib-content-excerpt {
+            font-family: 'Geist', sans-serif;
+            font-size: clamp(0.82rem, 0.95vw, 0.98rem);
+            line-height: 1.58;
+            color: var(--lib-muted);
+            max-width: 44ch;
+            margin-bottom: 1.8rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .lib-content-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--lib-border);
+        }
+        .lib-content-author {
+            font-family: 'Junicode Condensed', serif;
             font-style: italic;
             font-weight: 700;
-            color: var(--on-bg);
+            font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+            color: var(--lib-ink);
+            line-height: 1.2;
         }
-
-        .supercard-link {
+        .lib-content-author span {
+            display: block;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 0.7em;
+            color: var(--lib-muted);
             font-family: 'Geist Mono', monospace;
-            font-size: 0.7rem;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            letter-spacing: 0.16em;
-            color: var(--on-bg);
-            border: 1px solid color-mix(in srgb, var(--on-surface-var) 34%, transparent);
-            padding: 0.8rem 1rem;
+            margin-bottom: 0.18rem;
+        }
+        .lib-content-link {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--lib-bg);
+            background: var(--lib-ink);
+            border: 1px solid var(--lib-ink);
+            padding: 0.78rem 1.1rem;
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            width: fit-content;
-            transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.22s ease, color 0.22s ease;
+        }
+        .lib-content-link:hover {
+            background: transparent;
+            color: var(--lib-ink);
         }
 
-        .supercard-link:hover {
-            color: var(--bg);
-            background: var(--primary);
-            border-color: var(--primary);
-        }
-
-        .supercards-nav {
+        /* Número-marca d'água grande no painel aberto */
+        .lib-panel-watermark {
             position: absolute;
-            right: 1.25rem;
-            bottom: 1.25rem;
-            z-index: 30;
+            right: 1.5rem;
+            bottom: -0.5rem;
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(10rem, 22vw, 26rem);
+            font-weight: 800;
+            line-height: 0.85;
+            letter-spacing: -0.06em;
+            color: var(--lib-ink);
+            opacity: 0;
+            transition: opacity 0.55s ease 0.25s;
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+        }
+        .lib-panel.is-open .lib-panel-watermark { opacity: 0.055; }
+
+        /* ── Mobile: acordeão vertical ── */
+        @media (max-width: 767px) {
+            html.snap-y { scroll-snap-type: none !important; }
+            .lib-section {
+                height: auto;
+                min-height: 100vh;
+            }
+            .lib-panels {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .lib-panel {
+                flex: none;
+                height: 68px;
+                border-right: none;
+                border-bottom: 1px solid var(--lib-border);
+                transition: height 0.65s cubic-bezier(0.77,0,0.175,1);
+            }
+            .lib-panel.is-open {
+                flex: none;
+                height: 88vw;
+                min-height: 310px;
+            }
+            .lib-panel-label {
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 0 1.4rem;
+                gap: 0.9rem;
+            }
+            .lib-label-num {
+                font-size: 1.4rem;
+                opacity: 0.4;
+                flex-shrink: 0;
+            }
+            .lib-label-title {
+                writing-mode: horizontal-tb;
+                transform: none;
+                font-size: 0.55rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 55vw;
+            }
+            .lib-panel-content { padding: 1.5rem 1.4rem 2rem; }
+            .lib-panel-watermark { display: none; }
+        }
+
+        /* ══ NAVBAR DARK MODE: fundo some, botões flutuam ══ */
+        /* Navbar: blur e borda visíveis em todos os modos */
+        #main-header {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+
+        /* ══ LOADING SCREEN (transição ao clicar em artigo) ══ */
+        #page-transition {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: var(--bg);
             display: flex;
-            gap: 0.75rem;
-        }
-
-        .supercards-nav button {
-            width: 2.85rem;
-            height: 2.85rem;
-            border: 1px solid color-mix(in srgb, var(--on-surface-var) 36%, transparent);
-            background: color-mix(in srgb, var(--surface) 82%, transparent);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            color: var(--on-bg);
-            display: inline-flex;
-            align-items: center;
+            flex-direction: column;
+            align-items: flex-start;
             justify-content: center;
-            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+            padding: 2rem 1.5rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+        @media (min-width: 768px) { #page-transition { padding: 2rem 3rem; } }
+        #page-transition.pt-on {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .pt-label {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            color: var(--on-surface-var);
+            margin-bottom: 0.85rem;
+        }
+        .pt-logo {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--on-bg);
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .pt-title {
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(2.6rem, 8vw, 6.5rem);
+            font-weight: 800;
+            line-height: 0.88;
+            letter-spacing: -0.055em;
+            color: var(--on-bg);
+            max-width: 14ch;
+            min-height: 1em;
+        }
+        .pt-title::after {
+            content: '|';
+            font-weight: 300;
+            animation: blink 0.9s step-end infinite;
+            margin-left: 2px;
+            opacity: 0.6;
+        }
+        /* Barra de progresso */
+        .pt-bar {
+            position: absolute;
+            bottom: 0; left: 0;
+            height: 2px;
+            background: var(--primary);
+            width: 0%;
+            /* duração definida via JS conforme o tamanho do título */
+        }
+        #page-transition.pt-on .pt-bar { width: 100%; }
+
+        /* Paleta exclusiva da seção (não depende do tema) */
+        .attr-section {
+            --attr-bg:    #f0e7d4;  /* bege quente exato do ref */
+            --attr-ink:   #1a1a1a;
+            --attr-muted: #7a6f60;
+            --attr-border: rgba(26,26,26,0.14);
+            --attr-accent: #1a1a1a;
         }
 
-        .supercards-nav button:hover {
-            background: var(--surface-container-high);
-            border-color: color-mix(in srgb, var(--primary) 65%, transparent);
-            transform: translateY(-2px);
+        /* Wrapper principal */
+        .attr-section {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--attr-bg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ── Sticky header ── */
+        .attr-sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: var(--attr-bg);
+            border-bottom: 1px solid var(--attr-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 1.5rem;
+            gap: 1rem;
         }
 
         @media (min-width: 768px) {
-            .supercards-section {
-                padding-inline: 2rem;
-            }
+            .attr-sticky-bar { padding: 1.25rem 3rem; }
+        }
 
-            .supercards-frame,
-            .supercards-carousel {
-                min-height: calc(100vh - 4rem);
-            }
+        .attr-kicker {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--attr-ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .attr-kicker::before {
+            content: '';
+            width: 0.42rem;
+            height: 0.42rem;
+            border-radius: 50%;
+            background: var(--attr-ink);
+            flex-shrink: 0;
+        }
 
-            .supercards-header {
-                top: 1.6rem;
-                left: 2rem;
-                right: 2rem;
-            }
+        .attr-counter {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.18em;
+            color: var(--attr-muted);
+            text-transform: uppercase;
+            user-select: none;
+        }
 
-            .supercards-carousel {
-                padding: 3.4rem 2rem 5.5rem;
-                gap: 1.5rem;
-            }
+        /* ── Carrossel de slides ── */
+        .attr-carousel {
+            flex: 1;
+            display: flex;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .attr-carousel::-webkit-scrollbar { display: none; }
 
-            .supercard-item {
-                grid-template-columns: minmax(0, 0.94fr) minmax(380px, 0.76fr);
-                min-height: 64vh;
-            }
+        /* ── Card individual ── */
+        .attr-card {
+            scroll-snap-align: start;
+            flex: 0 0 100%;
+            width: 100%;
+            min-height: calc(100vh - 3.2rem);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
 
-            .supercard-media {
-                min-height: auto;
-                height: 100%;
-            }
-
-            .supercard-copy {
-                padding: 2rem 2.2rem;
-            }
-
-            .supercard-footer {
+        @media (min-width: 768px) {
+            .attr-card {
                 flex-direction: row;
-                justify-content: space-between;
-                align-items: end;
+                min-height: calc(100vh - 3.7rem);
             }
         }
 
+        /* ── Lado esquerdo: imagem ── */
+        .attr-media {
+            position: relative;
+            overflow: hidden;
+            background: #c8bfaf;
+            flex: 0 0 auto;
+            height: 48vw;
+            min-height: 220px;
+        }
+
+        @media (min-width: 768px) {
+            .attr-media {
+                flex: 0 0 55%;
+                height: auto;
+            }
+        }
+
+        .attr-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(0.18);
+            transition: transform 1s cubic-bezier(0.25,1,0.5,1),
+                        filter 0.9s ease;
+        }
+        .attr-card:hover .attr-media img {
+            transform: scale(1.04);
+            filter: grayscale(0);
+        }
+
+        /* Número grande sobre a imagem */
+        .attr-num {
+            position: absolute;
+            left: 1.5rem;
+            bottom: 1.25rem;
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(5rem, 14vw, 11rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.06em;
+            color: #fff;
+            opacity: 0.22;
+            pointer-events: none;
+            user-select: none;
+            text-shadow: 0 4px 32px rgba(0,0,0,0.18);
+            transition: opacity 0.5s ease;
+        }
+        .attr-card:hover .attr-num { opacity: 0.38; }
+
+        /* Badge de categoria */
+        .attr-badge {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--attr-bg);
+            background: var(--attr-ink);
+            padding: 0.35rem 0.7rem;
+            z-index: 2;
+        }
+
+        /* ── Lado direito: texto ── */
+        .attr-copy {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem 1.5rem 5.5rem;
+            border-left: 1px solid var(--attr-border);
+        }
+
+        @media (min-width: 768px) {
+            .attr-copy { padding: 2.5rem 2.8rem 4rem; }
+        }
         @media (min-width: 1200px) {
-            .supercard-title {
-                font-size: clamp(3.6rem, 4.9vw, 5.8rem);
-            }
-
-            .supercard-copy {
-                padding: 2.4rem 2.6rem;
-            }
+            .attr-copy { padding: 3.2rem 4rem 4.5rem; }
         }
 
+        .attr-meta {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--attr-muted);
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .attr-title {
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(2.8rem, 6.5vw, 6.5rem);
+            line-height: 0.88;
+            letter-spacing: -0.055em;
+            font-weight: 800;
+            color: var(--attr-ink);
+            max-width: 14ch;
+            margin-bottom: 1.6rem;
+            transition: color 0.3s ease;
+        }
+
+        .attr-excerpt {
+            font-family: 'Geist', sans-serif;
+            font-size: clamp(0.88rem, 1.05vw, 1.05rem);
+            line-height: 1.58;
+            color: var(--attr-muted);
+            max-width: 52ch;
+            flex-grow: 1;
+        }
+
+        .attr-footer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--attr-border);
+        }
+
+        .attr-author {
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+            font-style: italic;
+            font-weight: 700;
+            color: var(--attr-ink);
+            line-height: 1.2;
+        }
+        .attr-author span {
+            display: block;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 0.75em;
+            color: var(--attr-muted);
+            font-family: 'Geist Mono', monospace;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+        }
+
+        .attr-link {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--attr-bg);
+            background: var(--attr-ink);
+            border: 1px solid var(--attr-ink);
+            padding: 0.85rem 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease;
+            white-space: nowrap;
+        }
+        .attr-link:hover {
+            background: transparent;
+            color: var(--attr-ink);
+        }
+
+        /* ── Barra de navegação inferior ── */
+        .attr-nav-bar {
+            position: absolute;
+            bottom: 1.25rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        @media (min-width: 768px) {
+            .attr-nav-bar { left: 3rem; right: 3rem; }
+        }
+
+        /* Dots de progresso */
+        .attr-dots {
+            display: flex;
+            gap: 0.5rem;
+            pointer-events: auto;
+        }
+        .attr-dot {
+            width: 0.4rem;
+            height: 0.4rem;
+            border-radius: 50%;
+            background: var(--attr-border);
+            border: 1px solid var(--attr-ink);
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .attr-dot.active {
+            background: var(--attr-ink);
+            transform: scale(1.3);
+        }
+
+        /* Botões de seta */
+        .attr-nav-btns {
+            display: flex;
+            gap: 0.6rem;
+            pointer-events: auto;
+        }
+        .attr-nav-btn {
+            width: 2.8rem;
+            height: 2.8rem;
+            border: 1px solid var(--attr-border);
+            background: rgba(240,231,212,0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--attr-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+        }
+        .attr-nav-btn:hover {
+            background: var(--attr-ink);
+            color: var(--attr-bg);
+            transform: translateY(-2px);
+        }
+
+        /* ── Mobile ── */
         @media (max-width: 767px) {
-            html.snap-y {
-                scroll-snap-type: none !important;
-            }
-
-            .supercards-section {
-                min-height: auto;
-                padding-block: 5.5rem 3.5rem;
-                align-items: flex-start;
-            }
-
-            .supercards-frame {
-                min-height: auto;
-                overflow: visible;
-            }
-
-            .supercards-header {
-                position: relative;
-                top: auto;
-                left: auto;
-                right: auto;
-                padding-inline: 1rem;
-                margin-bottom: 1rem;
-            }
-
-            .supercards-count {
-                display: none;
-            }
-
-            .supercards-carousel {
-                height: auto;
-                min-height: auto;
-                align-items: stretch;
-                padding: 0 1rem 4.75rem;
-                gap: 1rem;
-                overflow-x: auto;
-                overflow-y: visible;
-                -webkit-overflow-scrolling: touch;
-                scroll-padding-inline: 1rem;
-            }
-
-            .supercard-item {
-                flex-basis: 84vw;
-                min-height: auto;
-                height: auto;
-                grid-template-rows: auto 1fr;
-            }
-
-            .supercard-media {
-                min-height: 230px;
-                height: 230px;
-            }
-
-            .supercard-copy {
-                min-height: 330px;
-            }
-
-            .supercard-title {
-                font-size: clamp(2.05rem, 10.8vw, 3.15rem);
-                line-height: 0.92;
-            }
-
-            .supercard-excerpt {
-                font-size: 0.88rem;
-                line-height: 1.32;
-            }
-
-            .supercards-nav {
-                right: 1rem;
-                bottom: 0.75rem;
-            }
+            html.snap-y { scroll-snap-type: none !important; }
+            .attr-title { max-width: 100%; }
+            .attr-nav-bar { bottom: 0.9rem; left: 1rem; right: 1rem; }
         }
 
 
@@ -533,6 +922,14 @@ layout: null
 </head>
 <body class="bg-background text-on-background font-body-md min-h-screen antialiased selection:bg-secondary selection:text-background relative">
 
+    <!-- LOADING SCREEN ao clicar em artigo -->
+    <div id="page-transition" aria-hidden="true" role="status">
+        <p class="pt-label">abrindo ensaio</p>
+        <div class="pt-logo">sobre<span style="color:var(--secondary)">.</span></div>
+        <div class="pt-title" id="pt-title"></div>
+        <div class="pt-bar"></div>
+    </div>
+
     <!-- Fundo Interativo -->
     <div class="fixed inset-0 pointer-events-none z-0">
         <div class="dot-bg-base absolute inset-0"></div>
@@ -562,72 +959,73 @@ layout: null
 
     </header>
 
-    <!-- PÁGINA 1: Hero Section (Rolada Direta ativada) -->
-    <section class="snap-start relative z-10 w-full h-[86vh] min-h-[620px] flex flex-col justify-end px-6 md:px-12 pb-12">
-        <div class="ml-auto mb-2 font-label-mono text-[10px] md:text-xs uppercase tracking-widest text-on-surface-variant flex items-center gap-2">
-            Desça para ler <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
-        </div>
-    </section>
+    <!-- PÁGINA 1: Hero Section -->
+    <section class="snap-start relative z-10 w-full h-[86vh] min-h-[620px]"></section>
 
-    <!-- PÁGINA 2: Supercards editoriais -->
-    <section id="super-card" class="supercards-section snap-start relative z-10 w-full min-h-screen flex items-center justify-center">
-        <div class="supercards-frame">
+    <!-- PÁGINA 2: Biblioteca — Expanding Panels (Pangram style) -->
+    <section id="super-card" class="lib-section snap-start">
 
-            <div id="carousel" class="supercards-carousel hide-scrollbar">
-                {% for post in site.posts limit:3 %}
-                <article class="supercard-item group">
-                    <a href="{{ site.baseurl }}{{ post.url }}" class="supercard-media">
-                        <img src="{% if post.image %}{{ post.image }}{% else %}https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&q=80&w=1400{% endif %}" alt="{{ post.title }}">
-                        <span class="supercard-number">0{{ forloop.index }}</span>
-                    </a>
 
-                    <div class="supercard-copy">
-                        <div>
-                            <div class="supercard-date">
-                                {{ post.date | date: "%d.%m.%Y" }}
-                            </div>
+        <!-- Painéis -->
+        <div class="lib-panels" id="lib-panels">
 
-                            <h2 class="supercard-title">
-                                <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
-                            </h2>
-
-                            <p class="supercard-excerpt">
-                                {{ post.excerpt | strip_html | truncatewords: 24 }}
-                            </p>
-                        </div>
-
-                        <div class="supercard-footer">
-                            <div class="supercard-author">
-                                {% if post.author %}
-                                Por {{ post.author }}
-                                {% else %}
-                                Editorial sobre.
-                                {% endif %}
-                            </div>
-
-                            <a href="{{ site.baseurl }}{{ post.url }}" class="supercard-link">
-                                Ler ensaio <span class="material-symbols-outlined text-[17px]">arrow_forward</span>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-                {% endfor %}
-
-                {% if site.posts.size == 0 %}
-                <div class="supercard-item flex items-center justify-center text-on-surface-variant font-label-mono text-sm">
-                    Nenhum ensaio publicado ainda.
+            {% assign total_posts = site.posts | size %}
+            {% for post in site.posts limit:3 %}
+            <div
+                class="lib-panel{% if forloop.first %} is-open{% endif %}"
+                data-url="{{ site.baseurl }}{{ post.url }}"
+                data-title="{{ post.title | escape }}"
+            >
+                <!-- Imagem de fundo -->
+                <div class="lib-panel-img">
+                    <img
+                        src="{% if post.image %}{{ post.image }}{% else %}https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200{% endif %}"
+                        alt="{{ post.title }}"
+                        loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    >
                 </div>
-                {% endif %}
-            </div>
 
-            <div class="supercards-nav">
-                <button id="btn-prev" aria-label="Ensaio anterior">
-                    <span class="material-symbols-outlined">arrow_left</span>
-                </button>
-                <button id="btn-next" aria-label="Próximo ensaio">
-                    <span class="material-symbols-outlined">arrow_right</span>
-                </button>
+                <!-- Marca d'água numérica -->
+                <span class="lib-panel-watermark">0{{ forloop.index }}</span>
+
+                <!-- Label colapsado -->
+                <div class="lib-panel-label">
+                    <span class="lib-label-num">0{{ forloop.index }}</span>
+                    <span class="lib-label-title">{{ post.title }}</span>
+                </div>
+
+                <!-- Conteúdo expandido -->
+                <div class="lib-panel-content">
+                    <div class="lib-content-meta">
+                        <span>{{ post.date | date: "%d.%m.%Y" }}</span>
+                        {% if post.category %}<span>{{ post.category }}</span>{% endif %}
+                    </div>
+                    <h2 class="lib-content-title">{{ post.title }}</h2>
+                    <p class="lib-content-excerpt">{{ post.excerpt | strip_html | truncatewords: 22 }}</p>
+                    <div class="lib-content-footer">
+                        <div class="lib-content-author">
+                            <span>Autor</span>
+                            {% if post.author %}{{ post.author }}{% else %}Editorial sobre.{% endif %}
+                        </div>
+                        <a
+                            href="{{ site.baseurl }}{{ post.url }}"
+                            class="lib-content-link"
+                            data-article-title="{{ post.title | escape }}"
+                        >
+                            Ler ensaio
+                            <span class="material-symbols-outlined" style="font-size:15px;">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
             </div>
+            {% endfor %}
+
+            {% if site.posts.size == 0 %}
+            <div class="lib-panel is-open" style="align-items:center;justify-content:center;display:flex;">
+                <p style="font-family:'Geist Mono',monospace;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.2em;color:#7a6f60;">Nenhum ensaio publicado ainda.</p>
+            </div>
+            {% endif %}
 
         </div>
     </section>
@@ -653,7 +1051,7 @@ layout: null
                 <span class="font-label-mono text-[10px] uppercase tracking-widest text-on-surface-variant block mb-3">Filtrar por autor</span>
                 <select id="acervo-author-filter" class="w-full bg-surface-container-lowest border border-outline-variant/40 px-4 py-4 text-on-background focus:border-primary focus:ring-0 font-display">
                     <option value="all">Todos os autores</option>
-                    {% assign acervo_authors = site.posts | map: "author" | uniq | sort %}
+                    {% assign acervo_authors = site.posts | map: "author" | compact | uniq | sort %}
                     {% for author in acervo_authors %}
                     {% if author %}
                     <option value="{{ author | downcase | escape }}">{{ author }}</option>
@@ -697,9 +1095,6 @@ layout: null
 
     <!-- Rodapé -->
     <footer id="main-footer" class="relative z-10 bg-surface-container-lowest border-t border-outline-variant/30 h-24 px-6 md:px-12 flex items-center justify-between gap-6 transition-colors">
-        <a href="{{ site.baseurl }}/" class="font-headline font-bold text-2xl text-on-background hover:text-primary transition-colors shrink-0">
-            sobre<span class="text-primary">.</span>
-        </a>
 
         <p class="font-label-mono text-xs text-on-surface-variant text-left md:text-center">
             © 2026 Editorial. Todos os direitos reservados.
@@ -862,41 +1257,141 @@ layout: null
             }
         });
 
-        // --- LÓGICA DO CARROSSEL COM TEMPORIZADOR ---
-        const carousel = document.getElementById('carousel');
-        const btnNext = document.getElementById('btn-next');
-        const btnPrev = document.getElementById('btn-prev');
-        let carouselTimer;
+        // ── BIBLIOTECA: Expanding Panels ──
+        (function() {
+            const section  = document.getElementById('super-card');
+            const panels   = section ? Array.from(section.querySelectorAll('.lib-panel')) : [];
+            const counterEl = document.getElementById('lib-counter');
+            const total    = panels.length;
+            let current    = 0;
+            let autoTimer;
+            const isTouchDevice = () => window.matchMedia('(hover: none)').matches;
 
-        function scrollNext() {
-            if(!carousel) return;
-            const scrollAmount = carousel.clientWidth * 0.8;
-            if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 10) {
-                carousel.scrollTo({ left: 0, behavior: 'smooth' }); 
-            } else {
-                carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            if (!total) return;
+
+            function openPanel(idx) {
+                current = ((idx % total) + total) % total;
+                panels.forEach((p, i) => p.classList.toggle('is-open', i === current));
+                if (counterEl) {
+                    const pad = n => String(n).padStart(2, '0');
+                    counterEl.textContent = `${pad(current + 1)} / ${pad(total)}`;
+                }
             }
-        }
 
-        function startCarousel() {
-            carouselTimer = setInterval(scrollNext, 4500);
-        }
+            function startAuto() {
+                clearInterval(autoTimer);
+                autoTimer = setInterval(() => openPanel(current + 1), 4800);
+            }
 
-        function resetCarouselTimer() {
-            clearInterval(carouselTimer);
-            startCarousel();
-        }
-
-        if(carousel && btnNext && btnPrev) {
-            btnNext.addEventListener('click', () => { scrollNext(); resetCarouselTimer(); });
-            btnPrev.addEventListener('click', () => {
-                const scrollAmount = carousel.clientWidth * 0.8;
-                carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-                resetCarouselTimer();
+            // Desktop: hover abre o painel
+            panels.forEach((panel, idx) => {
+                panel.addEventListener('mouseenter', () => {
+                    if (isTouchDevice()) return;
+                    clearInterval(autoTimer);
+                    openPanel(idx);
+                });
             });
-            carousel.addEventListener('touchstart', resetCarouselTimer, {passive: true});
-            startCarousel();
-        }
+
+            // Retomar autoplay quando o mouse sai da seção
+            if (section) {
+                section.addEventListener('mouseleave', () => {
+                    if (!isTouchDevice()) startAuto();
+                });
+            }
+
+            // Mobile: tap expande painel fechado
+            panels.forEach((panel, idx) => {
+                panel.addEventListener('click', (e) => {
+                    if (!isTouchDevice()) return;
+                    if (!panel.classList.contains('is-open')) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        openPanel(idx);
+                    }
+                });
+            });
+
+            // Teclado: ← → para navegar
+            document.addEventListener('keydown', (e) => {
+                if (!section) return;
+                const rect = section.getBoundingClientRect();
+                if (rect.top > window.innerHeight || rect.bottom < 0) return;
+                if (e.key === 'ArrowRight') { clearInterval(autoTimer); openPanel(current + 1); }
+                if (e.key === 'ArrowLeft')  { clearInterval(autoTimer); openPanel(current - 1); }
+            });
+
+            openPanel(0);
+            startAuto();
+        })();
+
+        // ── AUTO-SCROLL para a segunda seção após o loading inicial ──
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const target = document.getElementById('super-card');
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 700);
+        });
+
+        // ── LOADING SCREEN ao clicar em artigo ──
+        (function() {
+            const overlay  = document.getElementById('page-transition');
+            const titleEl  = document.getElementById('pt-title');
+            if (!overlay || !titleEl) return;
+
+            let typingTimer;
+
+            function typewrite(text, el, speed, cb) {
+                el.textContent = '';
+                let i = 0;
+                clearInterval(typingTimer);
+                typingTimer = setInterval(() => {
+                    if (i < text.length) {
+                        el.textContent += text[i++];
+                    } else {
+                        clearInterval(typingTimer);
+                        if (cb) setTimeout(cb, 80);
+                    }
+                }, speed);
+            }
+
+            document.addEventListener('click', function(e) {
+                const link = e.target.closest('a[href]');
+                if (!link) return;
+                const href = link.getAttribute('href');
+                // Apenas links internos e não-âncora
+                if (!href || href.startsWith('#') || href.startsWith('mailto:')) return;
+                if (href.startsWith('http') || href.startsWith('//')) return;
+                if (link.target === '_blank') return;
+
+                // Busca o título do artigo
+                const panel = link.closest('[data-title]');
+                const articleTitle =
+                    link.dataset.articleTitle ||
+                    panel?.dataset.title ||
+                    link.closest('article')?.querySelector('.lib-content-title, .acervo-card h3')?.textContent?.trim() ||
+                    '';
+
+                e.preventDefault();
+                const dest = href;
+
+                // Tempo variável: 44ms por caractere + 380ms de pausa, mínimo 650ms
+                const CHAR_SPEED  = 44;
+                const POST_PAUSE  = 380;
+                const MIN_DELAY   = 650;
+                const navDelay = Math.max(MIN_DELAY, articleTitle.length * CHAR_SPEED + POST_PAUSE);
+
+                // Sincroniza a barra de progresso com o tempo total
+                const bar = overlay.querySelector('.pt-bar');
+                if (bar) bar.style.transition = `width ${navDelay}ms cubic-bezier(0.25, 1, 0.5, 1)`;
+
+                overlay.classList.add('pt-on');
+                typewrite(articleTitle, titleEl, CHAR_SPEED, null);
+
+                setTimeout(() => {
+                    window.location.href = dest;
+                }, navDelay);
+            });
+        })();
 
 
         // Filtros do Acervo
