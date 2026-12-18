@@ -1,0 +1,55 @@
+/* Theme contract: every visual token is defined here. Keep content/layout in site.css. */
+:root,
+[data-theme="metro-dark"] {
+  color-scheme: dark;
+  --page-bg: #000000;
+  --panel-bg: #101010;
+  --panel-hover: #191919;
+  --text: #ffffff;
+  --muted: #b8b8b8;
+  --subtle: #929292;
+  --line: #333333;
+  --accent: #53b8ff;
+  --accent-strong: #0078d4;
+  --accent-surface: #002b4a;
+  --positive: #8dd5bd;
+  --focus: #ffdf6b;
+  --tile-projects: #c54020;
+  --tile-university: #0067b8;
+  --tile-journey: #00796b;
+  --tile-text: #ffffff;
+  --cover-eos: #004a43;
+  --cover-lockers: #71347b;
+  --cover-energy: #b5381b;
+  --cover-panel: #633284;
+  --cover-elements: #00645b;
+  --cover-fce: #005b98;
+  --cover-editorial: #8b2939;
+  --degree-bg: #0067b8;
+  --contact-bg: #0067b8;
+  --contact-text: #ffffff;
+  --font-body: "Segoe UI Variable", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Light", "Segoe UI Variable", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 300;
+  --heading-weight: 350;
+  --body-weight: 400;
+  --control-radius: 0px;
+  --card-radius: 0px;
+  --panel-shadow: none;
+  --motion-duration: 180ms;
+}
+
+[data-theme="metro-light"] {
+  color-scheme: light;
+  --page-bg: #ffffff;
+  --panel-bg: #f3f3f3;
+  --panel-hover: #e8e8e8;
+  --text: #111111;
+  --muted: #505050;
+  --subtle: #616161;
+  --line: #d0d0d0;
+  --accent: #0067b8;
+  --accent-surface: #e1f0fc;
+  --positive: #006748;
+  --focus: #7a3200;
+}

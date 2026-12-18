@@ -1,0 +1,1460 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark snap-y snap-proximity scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>sobre. - editorial</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Ibm+Plex+Serif:wght@400;500;700&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <style>
+        /* Importação da Junicode Local (Variable Fonts) */
+        @font-face {
+            font-family: 'Junicode Condensed';
+            src: url('{{ site.baseurl }}/assets/JunicodeVF-Roman.woff2') format('woff2');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Junicode Condensed';
+            src: url('{{ site.baseurl }}/assets/JunicodeVF-Italic.woff2') format('woff2');
+            font-weight: 100 900;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        /* VARIÁVEIS DO MODO CLARO / ESCURO */
+        :root {
+            --mouse-x: -1000px;
+            --mouse-y: -1000px;
+
+            /* Modo Claro (Light) */
+            --bg: #f8f9fa;
+            --surface: #ffffff;
+            --surface-lowest: #f1f3f4;
+            --surface-high: #e8eaed;
+            --primary: #1a1a1a;
+            --secondary: #d94a1e;
+            --on-bg: #111111;
+            --on-surface-var: #5f6368;
+            --outline-var: #dadce0;
+            --dot-base: #e0e0e0;
+            --dot-highlight: #000000;
+        }
+
+        .dark {
+            /* Modo Escuro (Dark) */
+            --bg: #131316;
+            --surface: #131316;
+            --surface-lowest: #0e0e11;
+            --surface-high: #2a2a2d;
+            --primary: #c8c6c8;
+            --secondary: #ffb59d;
+            --on-bg: #e4e1e6;
+            --on-surface-var: #c7c6ca;
+            --outline-var: #46464a;
+            --dot-base: #4c4546;
+            --dot-highlight: #e2e2e2;
+        }
+
+        body { overflow-x: hidden; }
+
+        /* Fundo Interativo Automático (Adapta a cor ao tema) */
+        .dot-bg-base {
+            background-image: radial-gradient(var(--dot-base) 1.5px, transparent 1.5px);
+            background-size: 24px 24px; opacity: 0.4;
+            transition: background-image 0.5s ease;
+        }
+        .dot-bg-highlight {
+            background-image: radial-gradient(var(--dot-highlight) 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            -webkit-mask-image: radial-gradient(circle 250px at var(--mouse-x) var(--mouse-y), black 0%, transparent 100%);
+            mask-image: radial-gradient(circle 250px at var(--mouse-x) var(--mouse-y), black 0%, transparent 100%);
+            transition: background-image 0.5s ease;
+        }
+
+        /* Cursor da Máquina de Escrever */
+        .typewriter-cursor::after {
+            content: '|'; animation: blink 1s step-end infinite; margin-left: 2px; font-weight: 400; color: inherit;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* Esconder Scrollbar do Carrossel */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* --- EFEITO DE MORPHING DO LOGO (HERO -> HEADER -> FOOTER) --- */
+        #typewriter-wrapper {
+            position: fixed;
+            left: 1.5rem; /* px-6 */
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 64px;
+            line-height: 1;
+            z-index: 60;
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            pointer-events: none;
+            text-align: left;
+        }
+        /* Tamanhos Iniciais Responsivos */
+        @media (min-width: 640px) { #typewriter-wrapper { font-size: 96px; } }
+
+
+        .super-card-shell,
+        .super-post-card {
+            border-color: color-mix(in srgb, var(--on-surface-var) 52%, transparent) !important;
+        }
+
+        @media (min-width: 768px) { #typewriter-wrapper { font-size: 140px; left: 3rem; /* md:px-12 */ } }
+        @media (min-width: 1024px) { #typewriter-wrapper { font-size: 180px; } }
+
+        /* Estado "Rolado" (Encaixa no Header) */
+        #typewriter-wrapper.scrolled {
+            top: 0.75rem; /* py-3 */
+            transform: translateY(0);
+            font-size: 1.5rem; /* text-2xl */
+            left: 1.5rem; /* px-6 */
+            pointer-events: auto;
+        }
+        @media (min-width: 768px) {
+            #typewriter-wrapper.scrolled { left: 3rem; top: 0.75rem; }
+        }
+
+        /* Estado "Fim da Página" (Encaixa no Rodapé) */
+        #typewriter-wrapper.footer-reached {
+            top: auto;
+            bottom: 3rem; /* Centraliza nos 6rem (h-24) do rodapé */
+            transform: translateY(50%);
+            font-size: 1.5rem; /* text-2xl */
+            left: 1.5rem; /* px-6 */
+            pointer-events: auto;
+        }
+        @media (min-width: 768px) {
+            #typewriter-wrapper.footer-reached { left: 3rem; }
+        }
+
+
+
+
+
+        /* ══════════════════════════════════════════════
+           BIBLIOTECA — Expanding Panels (Pangram style)
+           Hover abre o painel; bege-quente fixo
+        ══════════════════════════════════════════════ */
+
+        .lib-section {
+            --lib-bg:     var(--bg);
+            --lib-ink:    var(--on-bg);
+            --lib-muted:  var(--on-surface-var);
+            --lib-border: var(--outline-var);
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100vh;
+            background: var(--lib-bg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            /* Espaço para a navbar fixa (altura ~3rem com py-3) */
+            padding-top: 3rem;
+            box-sizing: border-box;
+        }
+
+        /* Barra superior */
+        .lib-bar {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.75rem;
+            border-bottom: 1px solid var(--lib-border);
+            background: var(--lib-bg);
+            z-index: 20;
+        }
+        @media (min-width: 768px) { .lib-bar { padding: 1.1rem 3rem; } }
+
+        .lib-kicker {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            color: var(--lib-ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+        .lib-kicker::before {
+            content: '';
+            width: 0.38rem; height: 0.38rem;
+            border-radius: 50%;
+            background: var(--lib-ink);
+            flex-shrink: 0;
+        }
+        .lib-counter {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.58rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--lib-muted);
+            user-select: none;
+        }
+
+        /* Container dos painéis */
+        .lib-panels {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+        }
+
+        /* Painel individual */
+        .lib-panel {
+            position: relative;
+            flex: 1;
+            overflow: hidden;
+            border-right: 1px solid var(--lib-border);
+            cursor: pointer;
+            transition: flex 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .lib-panel:last-child { border-right: none; }
+        .lib-panel.is-open { flex: 5.5; }
+
+        /* Imagem de fundo */
+        .lib-panel-img {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .lib-panel-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: grayscale(1);
+            opacity: 0.15;
+            transition: filter 0.75s ease, opacity 0.75s ease,
+                        transform 1s cubic-bezier(0.25,1,0.5,1);
+        }
+        .lib-panel.is-open .lib-panel-img img {
+            filter: grayscale(0.08);
+            opacity: 0.88;
+            transform: scale(1.04);
+        }
+
+        /* Gradient de leitura no painel aberto — usa a cor do tema */
+        .lib-panel-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to right,
+                transparent 20%,
+                var(--bg) 96%
+            );
+            opacity: 0;
+            transition: opacity 0.65s ease;
+        }
+        .lib-panel.is-open .lib-panel-img::after { opacity: 1; }
+
+        /* Label colapsado: número + título rotacionado */
+        .lib-panel-label {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .lib-panel.is-open .lib-panel-label {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .lib-label-num {
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(2rem, 4vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.05em;
+            color: var(--lib-ink);
+            opacity: 0.28;
+        }
+        .lib-label-title {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--lib-ink);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            max-height: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            opacity: 0.7;
+        }
+
+        /* Conteúdo expandido */
+        .lib-panel-content {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem 2.2rem 2.5rem;
+            opacity: 0;
+            transform: translateX(18px);
+            transition: opacity 0.42s ease 0.18s,
+                        transform 0.52s cubic-bezier(0.25,1,0.5,1) 0.12s;
+            pointer-events: none;
+        }
+        .lib-panel.is-open .lib-panel-content {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+        @media (min-width: 1024px) {
+            .lib-panel-content { padding: 2.8rem 3rem 3.2rem; }
+        }
+
+        .lib-content-meta {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--lib-muted);
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .lib-content-title {
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(2.2rem, 3.8vw, 5rem);
+            font-weight: 800;
+            line-height: 0.88;
+            letter-spacing: -0.055em;
+            color: var(--lib-ink);
+            max-width: 13ch;
+            margin-bottom: 1.1rem;
+        }
+        .lib-content-excerpt {
+            font-family: 'Geist', sans-serif;
+            font-size: clamp(0.82rem, 0.95vw, 0.98rem);
+            line-height: 1.58;
+            color: var(--lib-muted);
+            max-width: 44ch;
+            margin-bottom: 1.8rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .lib-content-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--lib-border);
+        }
+        .lib-content-author {
+            font-family: 'Junicode Condensed', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+            color: var(--lib-ink);
+            line-height: 1.2;
+        }
+        .lib-content-author span {
+            display: block;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 0.7em;
+            color: var(--lib-muted);
+            font-family: 'Geist Mono', monospace;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.18rem;
+        }
+        .lib-content-link {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--lib-bg);
+            background: var(--lib-ink);
+            border: 1px solid var(--lib-ink);
+            padding: 0.78rem 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.22s ease, color 0.22s ease;
+        }
+        .lib-content-link:hover {
+            background: transparent;
+            color: var(--lib-ink);
+        }
+
+        /* Número-marca d'água grande no painel aberto */
+        .lib-panel-watermark {
+            position: absolute;
+            right: 1.5rem;
+            bottom: -0.5rem;
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(10rem, 22vw, 26rem);
+            font-weight: 800;
+            line-height: 0.85;
+            letter-spacing: -0.06em;
+            color: var(--lib-ink);
+            opacity: 0;
+            transition: opacity 0.55s ease 0.25s;
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+        }
+        .lib-panel.is-open .lib-panel-watermark { opacity: 0.055; }
+
+        /* ── Mobile: acordeão vertical ── */
+        @media (max-width: 767px) {
+            html.snap-y { scroll-snap-type: none !important; }
+            .lib-section {
+                height: auto;
+                min-height: 100vh;
+            }
+            .lib-panels {
+                flex-direction: column;
+                overflow: visible;
+            }
+            .lib-panel {
+                flex: none;
+                height: 68px;
+                border-right: none;
+                border-bottom: 1px solid var(--lib-border);
+                transition: height 0.65s cubic-bezier(0.77,0,0.175,1);
+            }
+            .lib-panel.is-open {
+                flex: none;
+                height: 88vw;
+                min-height: 310px;
+            }
+            .lib-panel-label {
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 0 1.4rem;
+                gap: 0.9rem;
+            }
+            .lib-label-num {
+                font-size: 1.4rem;
+                opacity: 0.4;
+                flex-shrink: 0;
+            }
+            .lib-label-title {
+                writing-mode: horizontal-tb;
+                transform: none;
+                font-size: 0.55rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 55vw;
+            }
+            .lib-panel-content { padding: 1.5rem 1.4rem 2rem; }
+            .lib-panel-watermark { display: none; }
+        }
+
+        /* ══ NAVBAR DARK MODE: fundo some, botões flutuam ══ */
+        /* Navbar: blur e borda visíveis em todos os modos */
+        #main-header {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+
+        /* ══ LOADING SCREEN (transição ao clicar em artigo) ══ */
+        #page-transition {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+        @media (min-width: 768px) { #page-transition { padding: 2rem 3rem; } }
+        #page-transition.pt-on {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .pt-label {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            color: var(--on-surface-var);
+            margin-bottom: 0.85rem;
+        }
+        .pt-logo {
+            font-family: 'Geist', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--on-bg);
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .pt-title {
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(2.6rem, 8vw, 6.5rem);
+            font-weight: 800;
+            line-height: 0.88;
+            letter-spacing: -0.055em;
+            color: var(--on-bg);
+            max-width: 14ch;
+            min-height: 1em;
+        }
+        .pt-title::after {
+            content: '|';
+            font-weight: 300;
+            animation: blink 0.9s step-end infinite;
+            margin-left: 2px;
+            opacity: 0.6;
+        }
+        /* Barra de progresso */
+        .pt-bar {
+            position: absolute;
+            bottom: 0; left: 0;
+            height: 2px;
+            background: var(--primary);
+            width: 0%;
+            /* duração definida via JS conforme o tamanho do título */
+        }
+        #page-transition.pt-on .pt-bar { width: 100%; }
+
+        /* Paleta exclusiva da seção (não depende do tema) */
+        .attr-section {
+            --attr-bg:    #f0e7d4;  /* bege quente exato do ref */
+            --attr-ink:   #1a1a1a;
+            --attr-muted: #7a6f60;
+            --attr-border: rgba(26,26,26,0.14);
+            --attr-accent: #1a1a1a;
+        }
+
+        /* Wrapper principal */
+        .attr-section {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--attr-bg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ── Sticky header ── */
+        .attr-sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: var(--attr-bg);
+            border-bottom: 1px solid var(--attr-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 1.5rem;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .attr-sticky-bar { padding: 1.25rem 3rem; }
+        }
+
+        .attr-kicker {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--attr-ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .attr-kicker::before {
+            content: '';
+            width: 0.42rem;
+            height: 0.42rem;
+            border-radius: 50%;
+            background: var(--attr-ink);
+            flex-shrink: 0;
+        }
+
+        .attr-counter {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.18em;
+            color: var(--attr-muted);
+            text-transform: uppercase;
+            user-select: none;
+        }
+
+        /* ── Carrossel de slides ── */
+        .attr-carousel {
+            flex: 1;
+            display: flex;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .attr-carousel::-webkit-scrollbar { display: none; }
+
+        /* ── Card individual ── */
+        .attr-card {
+            scroll-snap-align: start;
+            flex: 0 0 100%;
+            width: 100%;
+            min-height: calc(100vh - 3.2rem);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .attr-card {
+                flex-direction: row;
+                min-height: calc(100vh - 3.7rem);
+            }
+        }
+
+        /* ── Lado esquerdo: imagem ── */
+        .attr-media {
+            position: relative;
+            overflow: hidden;
+            background: #c8bfaf;
+            flex: 0 0 auto;
+            height: 48vw;
+            min-height: 220px;
+        }
+
+        @media (min-width: 768px) {
+            .attr-media {
+                flex: 0 0 55%;
+                height: auto;
+            }
+        }
+
+        .attr-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(0.18);
+            transition: transform 1s cubic-bezier(0.25,1,0.5,1),
+                        filter 0.9s ease;
+        }
+        .attr-card:hover .attr-media img {
+            transform: scale(1.04);
+            filter: grayscale(0);
+        }
+
+        /* Número grande sobre a imagem */
+        .attr-num {
+            position: absolute;
+            left: 1.5rem;
+            bottom: 1.25rem;
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(5rem, 14vw, 11rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.06em;
+            color: #fff;
+            opacity: 0.22;
+            pointer-events: none;
+            user-select: none;
+            text-shadow: 0 4px 32px rgba(0,0,0,0.18);
+            transition: opacity 0.5s ease;
+        }
+        .attr-card:hover .attr-num { opacity: 0.38; }
+
+        /* Badge de categoria */
+        .attr-badge {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--attr-bg);
+            background: var(--attr-ink);
+            padding: 0.35rem 0.7rem;
+            z-index: 2;
+        }
+
+        /* ── Lado direito: texto ── */
+        .attr-copy {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem 1.5rem 5.5rem;
+            border-left: 1px solid var(--attr-border);
+        }
+
+        @media (min-width: 768px) {
+            .attr-copy { padding: 2.5rem 2.8rem 4rem; }
+        }
+        @media (min-width: 1200px) {
+            .attr-copy { padding: 3.2rem 4rem 4.5rem; }
+        }
+
+        .attr-meta {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--attr-muted);
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .attr-title {
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(2.8rem, 6.5vw, 6.5rem);
+            line-height: 0.88;
+            letter-spacing: -0.055em;
+            font-weight: 800;
+            color: var(--attr-ink);
+            max-width: 14ch;
+            margin-bottom: 1.6rem;
+            transition: color 0.3s ease;
+        }
+
+        .attr-excerpt {
+            font-family: 'Geist', sans-serif;
+            font-size: clamp(0.88rem, 1.05vw, 1.05rem);
+            line-height: 1.58;
+            color: var(--attr-muted);
+            max-width: 52ch;
+            flex-grow: 1;
+        }
+
+        .attr-footer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--attr-border);
+        }
+
+        .attr-author {
+            font-family: 'Junicode Condensed', serif;
+            font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+            font-style: italic;
+            font-weight: 700;
+            color: var(--attr-ink);
+            line-height: 1.2;
+        }
+        .attr-author span {
+            display: block;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 0.75em;
+            color: var(--attr-muted);
+            font-family: 'Geist Mono', monospace;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+        }
+
+        .attr-link {
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--attr-bg);
+            background: var(--attr-ink);
+            border: 1px solid var(--attr-ink);
+            padding: 0.85rem 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease;
+            white-space: nowrap;
+        }
+        .attr-link:hover {
+            background: transparent;
+            color: var(--attr-ink);
+        }
+
+        /* ── Barra de navegação inferior ── */
+        .attr-nav-bar {
+            position: absolute;
+            bottom: 1.25rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        @media (min-width: 768px) {
+            .attr-nav-bar { left: 3rem; right: 3rem; }
+        }
+
+        /* Dots de progresso */
+        .attr-dots {
+            display: flex;
+            gap: 0.5rem;
+            pointer-events: auto;
+        }
+        .attr-dot {
+            width: 0.4rem;
+            height: 0.4rem;
+            border-radius: 50%;
+            background: var(--attr-border);
+            border: 1px solid var(--attr-ink);
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .attr-dot.active {
+            background: var(--attr-ink);
+            transform: scale(1.3);
+        }
+
+        /* Botões de seta */
+        .attr-nav-btns {
+            display: flex;
+            gap: 0.6rem;
+            pointer-events: auto;
+        }
+        .attr-nav-btn {
+            width: 2.8rem;
+            height: 2.8rem;
+            border: 1px solid var(--attr-border);
+            background: rgba(240,231,212,0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--attr-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+        }
+        .attr-nav-btn:hover {
+            background: var(--attr-ink);
+            color: var(--attr-bg);
+            transform: translateY(-2px);
+        }
+
+        /* ── Mobile ── */
+        @media (max-width: 767px) {
+            html.snap-y { scroll-snap-type: none !important; }
+            .attr-title { max-width: 100%; }
+            .attr-nav-bar { bottom: 0.9rem; left: 1rem; right: 1rem; }
+        }
+
+
+        /* Tema Transições Globais */
+        * { transition: background-color 0.3s ease, border-color 0.3s ease; }
+    </style>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "var(--surface-high)",
+                        surface: "var(--surface)",
+                        background: "var(--bg)",
+                        "surface-container-lowest": "var(--surface-lowest)",
+                        primary: "var(--primary)",
+                        secondary: "var(--secondary)",
+                        "on-background": "var(--on-bg)",
+                        "on-surface-variant": "var(--on-surface-var)",
+                        "outline-variant": "var(--outline-var)"
+                    },
+                    fontFamily: {
+                        "body-md": ["Ibm Plex Serif", "serif"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        display: ["Geist", "sans-serif"],
+                        "label-mono": ["Geist Mono", "monospace"],
+                        headline: ["Geist", "sans-serif"],
+                        junicode: ["Junicode Condensed", "serif"]
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen antialiased selection:bg-secondary selection:text-background relative">
+
+    <!-- LOADING SCREEN ao clicar em artigo -->
+    <div id="page-transition" aria-hidden="true" role="status">
+        <p class="pt-label">abrindo ensaio</p>
+        <div class="pt-logo">sobre<span style="color:var(--secondary)">.</span></div>
+        <div class="pt-title" id="pt-title"></div>
+        <div class="pt-bar"></div>
+    </div>
+
+    <!-- Fundo Interativo -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="dot-bg-base absolute inset-0"></div>
+        <div class="dot-bg-highlight absolute inset-0"></div>
+    </div>
+
+    <!-- Logo viaja pela tela (Typewriter) -->
+    <div id="typewriter-wrapper" class="font-display font-bold lowercase text-on-background">
+        <span id="typewriter-logo" class="typewriter-cursor text-left">sobre</span>
+    </div>
+
+    <!-- HEADER GLOBAL FIXO -->
+    <header id="main-header" class="fixed top-0 left-0 w-full px-6 md:px-12 py-6 flex justify-end items-center z-50 transition-all duration-700 opacity-0 -translate-y-full bg-background/80 backdrop-blur-md border-b border-outline-variant/30 pointer-events-none">
+
+        <div class="flex items-center gap-6 md:gap-10 pointer-events-auto">
+            <!-- Botão de Tema -->
+            <button id="theme-toggle" data-theme-toggle class="flex items-center text-on-surface-variant hover:text-primary transition-colors group" aria-label="Alternar modo claro/escuro">
+                <span class="material-symbols-outlined text-2xl group-hover:rotate-45 transition-transform" data-theme-icon id="theme-icon">light_mode</span>
+            </button>
+
+            <!-- Botão Menu -->
+            <button id="menu-open" data-menu-open class="flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors group" aria-label="Abrir menu">
+                <span class="font-label-mono text-xs uppercase tracking-widest hidden md:block">Menu</span>
+                <span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">menu</span>
+            </button>
+        </div>
+
+    </header>
+
+    <!-- PÁGINA 1: Hero Section -->
+    <section class="snap-start relative z-10 w-full h-screen min-h-[620px]"></section>
+
+    <!-- PÁGINA 2: Biblioteca — Expanding Panels (Pangram style) -->
+    <section id="super-card" class="lib-section snap-start">
+
+
+        <!-- Painéis -->
+        <div class="lib-panels" id="lib-panels">
+
+            {% assign total_posts = site.posts | size %}
+            {% for post in site.posts limit:3 %}
+            <div
+                class="lib-panel{% if forloop.first %} is-open{% endif %}"
+                data-url="{{ site.baseurl }}{{ post.url }}"
+                data-title="{{ post.title | escape }}"
+            >
+                <!-- Imagem de fundo -->
+                <div class="lib-panel-img">
+                    <img
+                        src="{% if post.image %}{{ post.image }}{% else %}https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200{% endif %}"
+                        alt="{{ post.title }}"
+                        loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    >
+                </div>
+
+                <!-- Marca d'água numérica -->
+                <span class="lib-panel-watermark">0{{ forloop.index }}</span>
+
+                <!-- Label colapsado -->
+                <div class="lib-panel-label">
+                    <span class="lib-label-num">0{{ forloop.index }}</span>
+                    <span class="lib-label-title">{{ post.title }}</span>
+                </div>
+
+                <!-- Conteúdo expandido -->
+                <div class="lib-panel-content">
+                    <div class="lib-content-meta">
+                        <span>{{ post.date | date: "%d.%m.%Y" }}</span>
+                        {% if post.category %}<span>{{ post.category }}</span>{% endif %}
+                    </div>
+                    <h2 class="lib-content-title">{{ post.title }}</h2>
+                    <p class="lib-content-excerpt">{{ post.excerpt | strip_html | truncatewords: 22 }}</p>
+                    <div class="lib-content-footer">
+                        <div class="lib-content-author">
+                            <span>Autor</span>
+                            {% if post.author %}{{ post.author }}{% else %}Editorial sobre.{% endif %}
+                        </div>
+                        <a
+                            href="{{ site.baseurl }}{{ post.url }}"
+                            class="lib-content-link"
+                            data-article-title="{{ post.title | escape }}"
+                        >
+                            Ler ensaio
+                            <span class="material-symbols-outlined" style="font-size:15px;">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+
+            {% if site.posts.size == 0 %}
+            <div class="lib-panel is-open" style="align-items:center;justify-content:center;display:flex;">
+                <p style="font-family:'Geist Mono',monospace;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.2em;color:#7a6f60;">Nenhum ensaio publicado ainda.</p>
+            </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <!-- PÁGINA 3: Acervo (Sem snap para navegação livre) -->
+    <section id="acervo" class="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 py-24 min-h-screen scroll-mt-28">
+        <div class="flex flex-col items-start text-left mb-10 border-b border-outline-variant/30 pb-6">
+            <h2 class="font-headline-lg text-4xl md:text-6xl font-bold mb-2 text-on-background text-left">Acervo.</h2>
+        </div>
+
+        <!-- Layout Dividido do Acervo (Ensaístas + Artigos) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+
+            <!-- Coluna 1: Filtro de Ensaístas -->
+            <div class="md:col-span-1 border-r border-outline-variant/20 pr-6">
+                <h3 class="font-label-mono text-xs uppercase tracking-widest text-on-surface-variant mb-6 pb-2 border-b border-outline-variant/20">Ensaístas</h3>
+                <ul id="author-list" class="flex flex-col gap-4">
+                    <li>
+                        <button data-author="all" class="text-left font-display text-lg text-primary font-bold hover:text-primary transition-colors flex items-center justify-between w-full group">
+                            <span>Todos os autores</span>
+                            <span class="material-symbols-outlined text-sm opacity-100 transition-opacity">arrow_forward</span>
+                        </button>
+                    </li>
+                    {% assign acervo_authors = site.posts | map: "author" | compact | uniq | sort %}
+                    {% for author in acervo_authors %}
+                    {% if author %}
+                    <li>
+                        <button data-author="{{ author | downcase | escape }}" class="text-left font-display text-lg text-on-surface-variant hover:text-primary transition-colors flex items-center justify-between w-full group">
+                            <span>{{ author }}</span>
+                            <span class="material-symbols-outlined text-sm opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+                        </button>
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Coluna 2: Grade de Quadros -->
+            <div class="md:col-span-2">
+                <div id="acervo-empty" class="hidden border border-outline-variant/30 bg-surface-container-lowest p-8 mb-12 text-on-surface-variant font-label-mono text-sm">
+                    Nenhum ensaio encontrado com esses filtros.
+                </div>
+                <div id="acervo-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-12">
+
+            {% for post in site.posts offset:3 %}
+            <a href="{{ site.baseurl }}{{ post.url }}" class="acervo-card group flex flex-col h-[550px] border border-outline-variant/30 bg-surface-container-lowest hover:-translate-y-2 transition-all duration-500" data-title="{{ post.title | downcase | escape }}" data-author="{{ post.author | downcase | escape }}" data-text="{{ post.excerpt | strip_html | downcase | escape }}">
+                <div class="h-1/2 overflow-hidden border-b border-outline-variant/30 relative">
+                    <img src="{% if post.image %}{{ post.image }}{% else %}https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=600{% endif %}" alt="{{ post.title }}" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700">
+                    {% if post.category %}
+                    <div class="absolute top-4 right-4 bg-background px-3 py-1 font-label-mono text-[10px] uppercase text-primary border border-outline-variant/30">{{ post.category }}</div>
+                    {% endif %}
+                </div>
+                <div class="p-6 md:p-8 flex flex-col flex-grow justify-between">
+                    <div>
+                        <div class="font-label-mono text-outline-variant text-[10px] mb-6">
+                            {{ post.date | date: "%d.%m.%Y" }}{% if post.author %} • {{ post.author }}{% endif %}
+                        </div>
+                        <h3 class="font-junicode text-3xl leading-none font-bold mb-3 group-hover:text-primary transition-colors line-clamp-3 tracking-tight text-on-background">{{ post.title }}</h3>
+                    </div>
+                    <div class="font-label-mono text-xs uppercase tracking-widest text-on-surface-variant group-hover:text-primary transition-colors mt-8">
+                        Ler Ensaio ->
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer id="main-footer" class="relative z-10 bg-surface-container-lowest border-t border-outline-variant/30 h-24 px-6 md:px-12 flex items-center justify-between gap-6 transition-colors">
+
+        <div class="flex items-center gap-5 md:gap-8 shrink-0">
+            <button data-theme-toggle class="flex items-center text-on-surface-variant hover:text-primary transition-colors group" aria-label="Alternar modo claro/escuro">
+                <span data-theme-icon class="material-symbols-outlined text-2xl group-hover:rotate-45 transition-transform">light_mode</span>
+            </button>
+
+            <button data-menu-open class="flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors group" aria-label="Abrir menu">
+                <span class="font-label-mono text-xs uppercase tracking-widest hidden md:block">Menu</span>
+                <span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">menu</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- OVERLAY MENU -->
+    <div id="menu-overlay" class="fixed inset-0 bg-background/95 backdrop-blur-xl z-[100] translate-x-full transition-transform duration-500 flex flex-col">
+        <div class="w-full p-6 md:px-12 md:py-8 flex justify-end border-b border-outline-variant/20">
+            <button id="menu-close" class="text-on-background hover:text-primary transition-colors group flex items-center gap-2">
+                <span class="font-label-mono text-xs uppercase tracking-widest">Fechar</span>
+                <span class="material-symbols-outlined text-4xl group-hover:rotate-90 transition-transform duration-300">close</span>
+            </button>
+        </div>
+        <div class="flex-1 flex flex-col md:flex-row w-full max-w-[1400px] mx-auto p-6 md:p-12 gap-12">
+            <div class="w-full md:w-1/2 flex flex-col justify-center border-b md:border-b-0 md:border-r border-outline-variant/20 pb-12 md:pb-0">
+                <div class="font-headline font-bold text-6xl md:text-8xl tracking-tight mb-6 text-on-background">sobre<span class="text-primary">.</span></div>
+                <p class="font-label-mono text-on-surface-variant text-sm max-w-sm leading-relaxed uppercase tracking-widest">
+                    Um arquivo digital dedicado à interseção entre tecnologia, arte e economia.
+                </p>
+            </div>
+            <div class="w-full md:w-1/2 flex flex-col justify-center">
+                <nav>
+                    <ul class="flex flex-col gap-6 md:gap-8 font-headline text-3xl md:text-5xl font-bold">
+                        <li><a href="{{ site.baseurl }}/" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-4 group"><span class="w-0 group-hover:w-8 h-[2px] bg-primary transition-all duration-300"></span> Início</a></li>
+                        <li><a href="{{ site.baseurl }}/editorial/#acervo" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-4 group"><span class="w-0 group-hover:w-8 h-[2px] bg-primary transition-all duration-300"></span> Acervo</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // --- TEMA CLARO / ESCURO (TOGGLE) ---
+        const themeToggles = document.querySelectorAll('[data-theme-toggle]');
+        const themeIcons = document.querySelectorAll('[data-theme-icon]');
+        const htmlElement = document.documentElement;
+
+        function updateThemeIcons() {
+            const iconName = htmlElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+            themeIcons.forEach(icon => icon.textContent = iconName);
+        }
+
+        // Inicializa pegando a preferência do usuário salva (ou do sistema)
+        if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+            htmlElement.classList.remove('dark');
+        }
+
+        updateThemeIcons();
+
+        themeToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+
+                if (htmlElement.classList.contains('dark')) {
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                }
+
+                updateThemeIcons();
+            });
+        });
+
+        // Fundo interativo
+        document.addEventListener('mousemove', (e) => {
+            document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+            document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+        });
+
+        // Typewriter Effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const baseText = 'sobre';
+            const subtitles = [' o dólar', ' o futuro', ' a arte', ' o código', '.'];
+            let currentSubtitleIndex = 0;
+            let isDeleting = false;
+            let currentSubtitle = '';
+            const logoElement = document.getElementById('typewriter-logo');
+            let typingSpeed = 100;
+
+            function type() {
+                if (!logoElement) return;
+
+                const fullSubtitle = subtitles[currentSubtitleIndex];
+
+                if (isDeleting) {
+                    currentSubtitle = fullSubtitle.substring(0, currentSubtitle.length - 1);
+                    typingSpeed = 50;
+                } else {
+                    currentSubtitle = fullSubtitle.substring(0, currentSubtitle.length + 1);
+                    typingSpeed = 100;
+                }
+
+                // Mantém "sobre" fixo e apaga apenas o complemento.
+                logoElement.textContent = baseText + currentSubtitle;
+
+                let delay = typingSpeed;
+
+                if (!isDeleting && currentSubtitle === fullSubtitle) {
+                    delay = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && currentSubtitle === '') {
+                    isDeleting = false;
+                    currentSubtitleIndex = (currentSubtitleIndex + 1) % subtitles.length;
+                    delay = 500;
+                }
+
+                setTimeout(type, delay);
+            }
+
+            if (logoElement) {
+                logoElement.textContent = baseText;
+                setTimeout(type, 500);
+            }
+        });
+
+        // --- LÓGICA DE TRANSIÇÃO DO LOGO (HERO -> HEADER -> FOOTER) ---
+        const header = document.getElementById('main-header');
+        const typewriterWrapper = document.getElementById('typewriter-wrapper');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const documentHeight = document.body.offsetHeight;
+            const windowHeight = window.innerHeight;
+
+            // Verifica se está no final absoluto da página (margem de erro de 10px)
+            const isNearBottom = scrollY + windowHeight >= documentHeight - 10;
+
+            if (isNearBottom) {
+                // Chegou no Rodapé: logo desce e se encaixa lá
+                typewriterWrapper.classList.remove('scrolled');
+                typewriterWrapper.classList.add('footer-reached');
+                header.classList.add('opacity-0', '-translate-y-full', 'pointer-events-none');
+                header.classList.remove('opacity-100', 'translate-y-0');
+            } else if (scrollY > 100) {
+                // Durante a rolagem (Acervo e Super Card): logo fica no Header
+                typewriterWrapper.classList.add('scrolled');
+                typewriterWrapper.classList.remove('footer-reached');
+                header.classList.remove('opacity-0', '-translate-y-full', 'pointer-events-none');
+                header.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                // Hero Page: Logo fica gigante e livre
+                typewriterWrapper.classList.remove('scrolled', 'footer-reached');
+                header.classList.add('opacity-0', '-translate-y-full', 'pointer-events-none');
+                header.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+
+        // ── BIBLIOTECA: Expanding Panels ──
+        (function() {
+            const section  = document.getElementById('super-card');
+            const panels   = section ? Array.from(section.querySelectorAll('.lib-panel')) : [];
+            const counterEl = document.getElementById('lib-counter');
+            const total    = panels.length;
+            let current    = 0;
+            let autoTimer;
+            const isTouchDevice = () => window.matchMedia('(hover: none)').matches;
+
+            if (!total) return;
+
+            function openPanel(idx) {
+                current = ((idx % total) + total) % total;
+                panels.forEach((p, i) => p.classList.toggle('is-open', i === current));
+                if (counterEl) {
+                    const pad = n => String(n).padStart(2, '0');
+                    counterEl.textContent = `${pad(current + 1)} / ${pad(total)}`;
+                }
+            }
+
+            function startAuto() {
+                clearInterval(autoTimer);
+                autoTimer = setInterval(() => openPanel(current + 1), 4800);
+            }
+
+            // Desktop: hover abre o painel
+            panels.forEach((panel, idx) => {
+                panel.addEventListener('mouseenter', () => {
+                    if (isTouchDevice()) return;
+                    clearInterval(autoTimer);
+                    openPanel(idx);
+                });
+            });
+
+            // Retomar autoplay quando o mouse sai da seção
+            if (section) {
+                section.addEventListener('mouseleave', () => {
+                    if (!isTouchDevice()) startAuto();
+                });
+            }
+
+            // Mobile: tap expande painel fechado
+            panels.forEach((panel, idx) => {
+                panel.addEventListener('click', (e) => {
+                    if (!isTouchDevice()) return;
+                    if (!panel.classList.contains('is-open')) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        openPanel(idx);
+                    }
+                });
+            });
+
+            // Teclado: ← → para navegar
+            document.addEventListener('keydown', (e) => {
+                if (!section) return;
+                const rect = section.getBoundingClientRect();
+                if (rect.top > window.innerHeight || rect.bottom < 0) return;
+                if (e.key === 'ArrowRight') { clearInterval(autoTimer); openPanel(current + 1); }
+                if (e.key === 'ArrowLeft')  { clearInterval(autoTimer); openPanel(current - 1); }
+            });
+
+            openPanel(0);
+            startAuto();
+        })();
+
+        // ── AUTO-SCROLL para a segunda seção após o loading inicial ──
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const target = document.getElementById('super-card');
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 3800);
+        });
+
+        // ── LOADING SCREEN ao clicar em artigo ──
+        (function() {
+            const overlay  = document.getElementById('page-transition');
+            const titleEl  = document.getElementById('pt-title');
+            if (!overlay || !titleEl) return;
+
+            let typingTimer;
+
+            function typewrite(text, el, speed, cb) {
+                el.textContent = '';
+                let i = 0;
+                clearInterval(typingTimer);
+                typingTimer = setInterval(() => {
+                    if (i < text.length) {
+                        el.textContent += text[i++];
+                    } else {
+                        clearInterval(typingTimer);
+                        if (cb) setTimeout(cb, 80);
+                    }
+                }, speed);
+            }
+
+            document.addEventListener('click', function(e) {
+                const link = e.target.closest('a[href]');
+                if (!link) return;
+                const href = link.getAttribute('href');
+                // Apenas links internos e não-âncora
+                if (!href || href.startsWith('#') || href.startsWith('mailto:')) return;
+                if (href.startsWith('http') || href.startsWith('//')) return;
+                if (link.target === '_blank') return;
+
+                // Busca o título do artigo
+                const panel = link.closest('[data-title]');
+                const articleTitle =
+                    link.dataset.articleTitle ||
+                    panel?.dataset.title ||
+                    link.closest('article')?.querySelector('.lib-content-title, .acervo-card h3')?.textContent?.trim() ||
+                    '';
+
+                e.preventDefault();
+                const dest = href;
+
+                // Tempo variável: 44ms por caractere + 380ms de pausa, mínimo 650ms
+                const CHAR_SPEED  = 44;
+                const POST_PAUSE  = 380;
+                const MIN_DELAY   = 650;
+                const navDelay = Math.max(MIN_DELAY, articleTitle.length * CHAR_SPEED + POST_PAUSE);
+
+                // Sincroniza a barra de progresso com o tempo total
+                const bar = overlay.querySelector('.pt-bar');
+                if (bar) bar.style.transition = `width ${navDelay}ms cubic-bezier(0.25, 1, 0.5, 1)`;
+
+                overlay.classList.add('pt-on');
+                typewrite(articleTitle, titleEl, CHAR_SPEED, null);
+
+                setTimeout(() => {
+                    window.location.href = dest;
+                }, navDelay);
+            });
+        })();
+
+
+        // Filtros do Acervo
+        const authorButtons = document.querySelectorAll('#author-list button');
+        const acervoCards = document.querySelectorAll('.acervo-card');
+        const acervoEmpty = document.getElementById('acervo-empty');
+
+        function filterAcervo(author) {
+            let visibleCount = 0;
+
+            // Atualiza o visual da lista de autores
+            authorButtons.forEach(btn => {
+                const isSelected = btn.dataset.author === author;
+                if (isSelected) {
+                    btn.classList.replace('text-on-surface-variant', 'text-primary');
+                    btn.classList.add('font-bold');
+                    btn.querySelector('span.material-symbols-outlined').classList.replace('opacity-0', 'opacity-100');
+                    btn.querySelector('span.material-symbols-outlined').classList.remove('group-hover:opacity-100');
+                } else {
+                    btn.classList.replace('text-primary', 'text-on-surface-variant');
+                    btn.classList.remove('font-bold');
+                    btn.querySelector('span.material-symbols-outlined').classList.replace('opacity-100', 'opacity-0');
+                    btn.querySelector('span.material-symbols-outlined').classList.add('group-hover:opacity-100');
+                }
+            });
+
+            // Filtra os cards
+            acervoCards.forEach(card => {
+                const cardAuthor = (card.dataset.author || '').toLowerCase().trim();
+                const matchesAuthor = author === 'all' || cardAuthor === author;
+
+                card.classList.toggle('hidden', !matchesAuthor);
+                if (matchesAuthor) visibleCount++;
+            });
+
+            if (acervoEmpty) {
+                acervoEmpty.classList.toggle('hidden', visibleCount === 0);
+            }
+        }
+
+        authorButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterAcervo(btn.dataset.author);
+            });
+        });
+
+
+        // Menu Toggle
+        const menuOpenButtons = document.querySelectorAll('[data-menu-open]');
+        const menuClose = document.getElementById('menu-close');
+        const menuOverlay = document.getElementById('menu-overlay');
+
+        if (menuClose && menuOverlay) {
+            menuOpenButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    menuOverlay.classList.remove('translate-x-full');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            menuClose.addEventListener('click', () => {
+                menuOverlay.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            });
+        }
+    </script>
+</body>
+</html>
