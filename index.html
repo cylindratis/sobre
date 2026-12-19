@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="metro-dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#23283b">
   <meta name="description" content="Guilherme V. Borges: projetos de economia, finanças quantitativas e ciência de dados, trajetória profissional e atividades na UFRGS.">
@@ -14,18 +14,33 @@
   <link rel="canonical" href="https://cylindratis.github.io/sobre/">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <title>Guilherme V. Borges | Cylindratis</title>
-  <script src="assets/js/themes.js?v=metro-panorama-1"></script>
+  <script src="assets/js/themes.js?v=metro-fit-2"></script>
   <script>if(location.hash==='#acervo')location.replace('editorial/#acervo');try{var t=localStorage.getItem('cylindratis.theme');if(window.PortfolioThemes.some(function(theme){return theme.id===t}))document.documentElement.dataset.theme=t;var a=window.PortfolioAccents.find(function(item){return item.id===localStorage.getItem('cylindratis.accent')});if(a)document.documentElement.style.setProperty('--accent',a[document.documentElement.dataset.theme==='metro-light'?'light':'dark'])}catch(e){}</script>
-  <link rel="stylesheet" href="assets/css/themes/metro.css?v=metro-panorama-1">
-  <link rel="stylesheet" href="assets/css/panorama.css?v=metro-panorama-1">
-  <script src="assets/js/panorama.js?v=metro-panorama-1" defer></script>
+  <link rel="stylesheet" href="assets/css/themes/metro.css?v=metro-fit-2">
+  <link rel="stylesheet" href="assets/css/panorama.css?v=metro-fit-2">
+  <link rel="stylesheet" href="assets/css/viewport.css?v=metro-fit-2">
+  <script src="assets/js/panorama.js?v=metro-fit-2" defer></script>
+  <script src="assets/js/viewport.js?v=metro-fit-2" defer></script>
+  <script src="assets/js/weather.js?v=metro-fit-2" defer></script>
+  <script src="assets/js/brand.js?v=metro-fit-2" defer></script>
+  <noscript><style>
+    html, body { height: auto !important; overflow: auto !important; }
+    body { display: block !important; }
+    .panorama { display: block !important; overflow: visible !important; }
+    .hub-panel { display: block !important; width: min(100% - 40px, 1000px) !important; height: auto !important; overflow: visible !important; margin: 24px auto !important; padding-block: 20px !important; }
+    .site-header { min-height: 80px; }
+    .pivot-nav { position: sticky !important; bottom: 0; background: var(--page-bg); }
+    .weather-tile, .weather-scene { display: none !important; }
+    .site-footer { padding-block: 24px; }
+  </style></noscript>
 </head>
 <body id="inicio">
+  <canvas class="weather-scene" aria-hidden="true"></canvas>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
   <header class="site-header">
-    <a class="wordmark" href="#quem-sou" aria-label="Cylindratis, quem sou">
+    <a class="wordmark" href="#quem-sou" aria-label="Cylindratis · Guilherme V. Borges, início">
       <span class="profile-monogram" aria-hidden="true">gb<span>.</span></span>
-      <h1>cylindratis<span class="wordmark-path"> / sobre</span></h1>
+      <h1 class="brand-heading"><span class="sr-only">Cylindratis · Guilherme V. Borges</span><span class="brand-switch" aria-hidden="true"><span class="brand-label" data-brand="alias">cylindratis</span><span class="brand-label" data-brand="name" hidden>guilherme v. borges</span></span></h1>
     </a>
     <button class="icon-button theme-trigger" type="button" data-open-theme hidden aria-label="Escolher aparência" aria-haspopup="dialog" aria-controls="theme-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16" fill="currentColor"/></svg></button>
   </header>
@@ -51,6 +66,14 @@
     <section class="now-panel hub-panel" id="agora" aria-labelledby="now-title">
       <h2 id="now-title">no que estou envolvido</h2>
       <div class="now-grid">
+        <article class="now-tile weather-tile" data-weather-tile data-state="loading" aria-label="Clima de Porto Alegre" aria-busy="true">
+          <div class="weather-heading"><span>Porto Alegre</span><button class="weather-refresh icon-button" type="button" data-weather-refresh aria-label="Atualizar clima" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 8M20 4v6h-6"/></svg></button></div>
+          <div class="weather-reading"><svg class="weather-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#weather-cloud"/></svg><span class="weather-temperature" data-weather-temp>—<small>°C</small></span></div>
+          <p class="weather-condition" data-weather-condition>Consultando o clima…</p>
+          <p class="weather-extra" data-weather-extra></p>
+          <div class="weather-bottom"><span data-weather-time>Aguardando atualização</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo ↗</a></div>
+          <span class="sr-only" data-weather-status role="status"></span>
+        </article>
         <a class="now-tile research-tile" href="#trajetoria">
           <span class="tile-kicker">iniciação científica <span class="current-dot">em andamento</span></span>
           <svg class="research-art" viewBox="0 0 420 160" aria-hidden="true"><path d="M0 120c42 0 37-75 81-75s40 86 86 86 42-105 88-105 42 87 91 87 41-66 74-66M0 90c42 0 37-35 81-35s40 56 86 56 42-65 88-65 42 47 91 47 41-26 74-26"/><path d="M0 30h420M0 75h420M0 120h420M80 0v160m87-160v160m88-160v160m91-160v160" class="research-grid"/></svg>
@@ -189,9 +212,18 @@
       </div><div class="panorama-controls" hidden><button type="button" class="icon-button" data-panorama-prev aria-label="Seção anterior">←</button><button type="button" class="icon-button" data-panorama-next aria-label="Próxima seção">→</button></div>
     </nav>
 
-  <footer class="site-footer"><p>Guilherme V. Borges <span class="footer-alias">/ Porto Alegre</span></p><div><button class="quiet-link" type="button" data-print hidden>Imprimir perfil</button><a class="quiet-link" href="#quem-sou">Voltar ao início <span aria-hidden="true">↖</span></a></div></footer>
+  <footer class="site-footer"><p>Guilherme V. Borges <span class="footer-alias">/ Porto Alegre</span></p><div><a class="quiet-link" href="assets/docs/curriculo-guilherme-v-borges.pdf" target="_blank" rel="noopener noreferrer" data-print>Imprimir perfil</a><a class="quiet-link" href="#quem-sou">Voltar ao início <span aria-hidden="true">↖</span></a></div></footer>
 
   <dialog class="theme-dialog" id="theme-dialog" aria-labelledby="theme-title"><div class="dialog-heading"><h2 id="theme-title">aparência</h2><button class="icon-button" type="button" data-close-theme aria-label="Fechar aparência">×</button></div><p>Escolha como prefere explorar.</p><div class="theme-options" data-theme-options></div><h3 class="accent-heading">cor de destaque</h3><div class="accent-options" data-accent-options role="group" aria-label="Cor de destaque"></div></dialog>
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title"><div class="dialog-heading"><h2 id="project-dialog-title"></h2><button class="icon-button" type="button" data-close-project aria-label="Fechar detalhes do projeto">×</button></div><div data-project-dialog-content></div></dialog>
+  <svg class="icon-definitions" aria-hidden="true" width="0" height="0"><defs>
+    <symbol id="weather-sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="12"/><path d="M32 4v8m0 40v8M4 32h8m40 0h8M12 12l6 6m28 28 6 6M12 52l6-6m28-28 6-6"/></symbol>
+    <symbol id="weather-cloud" viewBox="0 0 64 64"><path d="M16 46h32a11 11 0 0 0 1-22 17 17 0 0 0-33-2 12 12 0 0 0 0 24Z"/></symbol>
+    <symbol id="weather-rain" viewBox="0 0 64 64"><path d="M16 37h32a10 10 0 0 0 0-20 16 16 0 0 0-30-2 11 11 0 0 0-2 22Zm3 7-5 12m19-12-5 12m19-12-5 12"/></symbol>
+    <symbol id="weather-moon" viewBox="0 0 64 64"><path d="M47 45A23 23 0 0 1 25 9a23 23 0 1 0 22 36Z"/></symbol>
+    <symbol id="weather-storm" viewBox="0 0 64 64"><path d="M16 35a11 11 0 0 1 0-22 17 17 0 0 1 32 5 9 9 0 0 1 0 18M32 29 21 47h12l-7 15 22-27H35l7-6"/></symbol>
+    <symbol id="weather-fog" viewBox="0 0 64 64"><path d="M9 22h46M4 33h56M9 44h46M17 55h30"/></symbol>
+    <symbol id="weather-snow" viewBox="0 0 64 64"><path d="M32 5v54M8 18l48 28M8 46l48-28M24 9l8 8 8-8M24 55l8-8 8 8M9 27l11-3-2-11M46 51l-2-11 11-3M9 37l11 3-2 11M46 13l-2 11 11 3"/></symbol>
+  </defs></svg>
 </body>
 </html>

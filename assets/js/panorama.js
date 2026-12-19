@@ -5,7 +5,7 @@
   const accents = window.PortfolioAccents || [];
   const panorama = document.querySelector('.panorama');
   const panels = [...document.querySelectorAll('.hub-panel')];
-  const desktop = matchMedia('(min-width: 1050px) and (min-height: 650px)');
+  const desktop = matchMedia('(min-width: 0px)'); // Horizontal panorama at every viewport.
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const navLinks = [...document.querySelectorAll('.pivot-inner a')];
   const previous = document.querySelector('[data-panorama-prev]');
@@ -33,6 +33,7 @@
     document.querySelectorAll('[data-theme-id]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeId === theme.id)));
     applyAccent(accentId, false);
     if (persist) savePreference('cylindratis.theme', theme.id);
+    document.dispatchEvent(new CustomEvent('portfolio:theme'));
   }
 
   function dismissOnBackdrop(dialog) {
@@ -99,6 +100,10 @@
       button.setAttribute('aria-haspopup', 'dialog');
       button.setAttribute('aria-controls', 'project-dialog');
       button.addEventListener('click', () => {
+        if (window.PortfolioFit) {
+          window.PortfolioFit.openReader(project.querySelector('.project-body'), title, button);
+          return;
+        }
         document.querySelector('#project-dialog-title').textContent = title;
         const body = project.querySelector('.project-body').cloneNode(true);
         body.querySelectorAll('details').forEach(item => { item.open = true; });
@@ -126,6 +131,7 @@
       });
       filterBar.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       document.querySelector('[data-project-count]').textContent = `${visible} ${visible === 1 ? 'projeto' : 'projetos'}`;
+      document.dispatchEvent(new CustomEvent('portfolio:filter'));
     });
   }
 
@@ -227,9 +233,12 @@
     } catch (_) { status.textContent = 'Não foi possível copiar. Selecione o endereço ou use o link de e-mail.'; }
   });
   const print = document.querySelector('[data-print]');
-  print.hidden = false;
-  print.addEventListener('click', () => window.print());
-  let closedDetails = [];
-  window.addEventListener('beforeprint', () => { closedDetails = [...document.querySelectorAll('details:not([open])')]; closedDetails.forEach(item => { item.open = true; }); });
-  window.addEventListener('afterprint', () => { closedDetails.forEach(item => { item.open = false; }); closedDetails = []; });
+  const openResume = () => window.open(new URL(print.getAttribute('href'), location.href).href, '_blank', 'noopener');
+  print.addEventListener('click', event => { event.preventDefault(); openResume(); });
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'p' && !event.altKey) {
+      event.preventDefault();
+      openResume();
+    }
+  });
 })();

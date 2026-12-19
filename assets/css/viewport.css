@@ -1,0 +1,226 @@
+/* Viewport fitting changes layout, never the theme or the portfolio's content. */
+html { height: 100%; overflow: hidden; }
+body {
+  --header-height: clamp(64px, 17dvh, 170px);
+  --nav-height: 48px;
+  --footer-height: 28px;
+  --edge: clamp(18px, 4.2vw, 72px);
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: var(--header-height) minmax(0, 1fr) var(--nav-height) var(--footer-height);
+}
+.site-header, .panorama, .pivot-nav, .site-footer { position: relative; z-index: 1; }
+.site-header { width: auto; max-width: none; min-width: 0; margin: 0 var(--edge); padding: 10px 0; gap: 20px; }
+.wordmark { flex: 1; min-width: 0; gap: clamp(12px, 2vw, 24px); }
+.profile-monogram { display: flex; flex-basis: auto; flex-shrink: 0; width: clamp(48px, 12dvh, 124px); height: clamp(48px, 12dvh, 124px); padding: 5px 9px 9px; font-size: clamp(32px, 7.4dvh, 80px); letter-spacing: -.065em; }
+.wordmark .brand-heading { min-width: 0; width: 100%; font-size: clamp(34px, 9vw, 140px); line-height: 1.12; letter-spacing: -.055em; }
+.brand-switch { display: grid; overflow: hidden; padding-block: .1em .14em; min-width: 0; }
+.brand-label { grid-area: 1 / 1; display: block; width: max-content; white-space: nowrap; will-change: transform, opacity; }
+.theme-trigger { width: 36px; height: 36px; margin: 0; }
+.panorama { display: flex; align-items: stretch; min-width: 0; min-height: 0; padding: 5px var(--edge) 8px; gap: clamp(24px, 4.5vw, 72px); overflow-x: auto; overflow-y: hidden; scroll-padding-left: var(--edge); scrollbar-width: thin; scrollbar-color: var(--line) transparent; overscroll-behavior-y: none; scroll-snap-type: x proximity; }
+.hub-panel { display: grid; grid-template-rows: auto minmax(0, 1fr) 36px; flex: 0 0 var(--fit-width, 550px); width: var(--fit-width, 550px); height: 100%; min-height: 0; margin: 0; padding: 0; overflow: hidden; scroll-snap-align: start; }
+.hero { --fit-width: 510px; }
+.now-panel { --fit-width: 610px; }
+#projetos { --fit-width: 650px; }
+#trajetoria { --fit-width: 535px; }
+#ufrgs { --fit-width: 610px; }
+#repertorio { --fit-width: 610px; }
+#contato { --fit-width: 445px; }
+.panel-heading { min-width: 0; padding: 0 3px 12px; }
+.panel-heading > h2, .panel-heading h2 { font-size: clamp(24px, 2.6vw, 33px); line-height: 1.12; letter-spacing: -.035em; margin: 0; }
+.panel-heading .section-heading, .panel-heading .section-intro { margin: 0; }
+.panel-heading .section-heading p { margin-top: 8px; font-size: 13px; }
+.panel-heading .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 12px 0 0; padding: 2px; }
+.panel-heading .filters button { flex: 0 0 auto; min-height: 34px; }
+.panel-track { min-height: 0; min-width: 0; display: flex; align-items: stretch; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.panel-page { flex: 0 0 100%; width: 100%; min-width: 0; height: 100%; overflow: hidden; scroll-snap-align: start; padding: 2px 4px 5px 2px; }
+.panel-page[data-layout="reading"] { display: flex; flex-direction: column; gap: 14px; align-items: stretch; justify-content: start; }
+.panel-page > * { flex-shrink: 0; min-width: 0; }
+.panel-page > p, .reading-block { font-size: 15px; line-height: 1.6; margin: 0; }
+.panel-page .profile-name { font-size: 22px; line-height: 1.25; }
+.panel-page .jump-title { margin: 8px 0 0; font-size: 27px; }
+.panel-page .profile-footer { margin-top: 7px; }
+.fit-controls { display: flex; justify-content: end; align-items: center; gap: 12px; padding-top: 4px; color: var(--subtle); font-size: 11px; white-space: nowrap; }
+.fit-controls.single-page { visibility: hidden; }
+.fit-controls .icon-button { width: 28px; height: 28px; font-size: 18px; border-width: 1.5px; }
+.panel-page[data-layout="tiles"] { display: grid; grid-template-columns: repeat(var(--fit-columns, 2), minmax(0,1fr)); grid-auto-rows: var(--fit-tile-height, 160px); gap: 9px; align-content: start; }
+.panel-page .project { height: 100%; grid-column: auto; }
+.panel-page .project-cover, .panel-page .project:first-child .project-cover { height: 100%; min-height: 0; }
+.panel-page .cover-heading, .panel-page .project:first-child .cover-heading { font-size: clamp(22px, 2.1vw, 30px); bottom: 32px; }
+.panel-page .cover-caption { font-size: 10px; }
+.panel-page .chart-art { height: 65%; }
+.panel-page .energy-art, .panel-page .device-art, .panel-page .matrix-art, .panel-page .building-art { height: 64%; }
+.panel-page .locker-art { height: 60%; width: 70%; }
+.panel-page .now-tile { height: 100%; min-height: 0; padding: 15px; grid-column: auto; }
+.panel-page .now-tile strong { font-size: clamp(23px, 2.2vw, 33px); line-height: 1.08; }
+.panel-page .tile-kicker { font-size: 11px; margin-bottom: 10px; }
+.panel-page .current-dot { font-size: 9px; }
+.panel-page .research-description { font-size: 12px !important; margin-top: 10px !important; line-height: 1.3; }
+.panel-page .research-tile .tile-bottom { font-size: 10px; padding-top: 12px; }
+.panel-page .now-tile > svg:not(.research-art) { width: 34px; height: 34px; margin-bottom: 14px; }
+.panel-page .mandarin-glyph { font-size: 34px; margin-bottom: 13px; }
+.panel-page .now-tile > span:not(.tile-kicker):not(.mandarin-glyph):not(.tile-bottom) { font-size: 11px; margin-top: 10px; }
+.panel-page .github-tile .tile-bottom { padding-top: 13px; }
+.panel-page .start-tile { min-height: 98px; height: 114px; padding: 10px; }
+.panel-page .start-tile > svg { width: 33px; height: 33px; margin: 4px auto 12px; }
+.panel-page .start-tile > small { font-size: 10px; }
+.career-heading .timeline-date { margin-bottom: 7px; }
+.career-heading h3 { font-size: 25px; line-height: 1.15; margin-bottom: 7px; }
+.career-heading .organization { line-height: 1.4; }
+.reading-more { display: inline-flex; align-items: center; width: fit-content; gap: 10px; border: 0; background: none; color: var(--accent); padding: 6px 0; text-align: left; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.academic-card, .skill-card { height: 100%; border: 1px solid var(--tile-border); background: var(--tile-bg); color: var(--text); text-align: left; padding: 17px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.academic-card:hover, .skill-card:hover { background: var(--tile-hover); }
+.academic-card h3, .skill-card h3 { font-size: clamp(23px, 2vw, 29px); line-height: 1.1; letter-spacing: -.025em; }
+.academic-card p, .skill-card p { color: var(--muted); font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.academic-card small, .skill-card small { font-size: 11px; color: var(--accent); margin-top: auto; }
+.academic-card.degree-card { color: #fff; background: var(--university-bg); }
+.academic-card.degree-card p, .academic-card.degree-card small { color: #fff; }
+.panel-page .contact-email { font-size: 17px; padding: 16px; }
+.panel-page .contact-email::before { font-size: 36px; margin-bottom: 20px; }
+.contact-link-tile, .resume-link { display: flex; justify-content: space-between; gap: 16px; border: 1px solid var(--tile-border); background: var(--tile-bg); padding: 17px; text-decoration: none; font-size: 21px; }
+.contact-link-tile:hover, .resume-link:hover { background: var(--tile-hover); }
+.resume-link { font-size: 16px; color: var(--accent); }
+.fit-source-bin, .icon-definitions { display: none; }
+.pivot-nav { position: relative; background: transparent; border: 0; padding: 0 var(--edge); gap: 18px; backdrop-filter: none; min-width: 0; }
+.pivot-inner { flex: 1; gap: 24px; }
+.pivot-inner > a { font-size: 17px; padding-block: 10px; }
+.panorama-controls:not([hidden]) { display: flex; gap: 8px; margin-left: auto; }
+.panorama-controls .icon-button { width: 30px; height: 30px; }
+.site-footer { width: auto; max-width: none; min-width: 0; margin: 0 var(--edge); align-items: center; gap: 10px; font-size: 10px; }
+.site-footer > div { width: auto; gap: 20px; }
+.site-footer .quiet-link { font-size: 11px; }
+.theme-dialog, .project-dialog { height: min(620px, calc(100dvh - 28px)); width: min(650px, calc(100vw - 28px)); max-height: none; padding: 22px; overflow: hidden; }
+.theme-dialog[open], .project-dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr) 36px; }
+.theme-dialog { height: min(410px, calc(100dvh - 28px)); width: min(470px, calc(100vw - 28px)); }
+.dialog-heading { margin-bottom: 18px; min-width: 0; }
+.dialog-heading h2 { font-size: clamp(24px, 3vw, 35px); overflow-wrap: anywhere; }
+.dialog-heading .icon-button { width: 32px; height: 32px; }
+.dialog-body, [data-project-dialog-content] { min-width: 0; min-height: 0; overflow: hidden; }
+.dialog-body > .panel-track, [data-project-dialog-content] > .panel-track { height: 100%; }
+.project-dialog .panel-page { padding-inline: 2px 7px; }
+.project-dialog .panel-page > p { font-size: 15px; }
+.project-dialog .panel-page > h3, .project-dialog .panel-page > h4 { font-size: 23px; line-height: 1.2; }
+.project-dialog .panel-page > ul { margin: 0; padding-left: 21px; font-size: 15px; }
+.project-dialog .panel-page .text-link { margin-top: 8px; }
+.theme-dialog .theme-options { margin-top: 0; }
+.theme-dialog .accent-heading { margin-top: 0; }
+.theme-dialog .accent-options { margin-top: 0; }
+.weather-scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .32; }
+.weather-tile { background: #3d608999; color: #fff; }
+.weather-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; }
+.weather-refresh { width: 26px; height: 26px; border-width: 1.5px; }
+.weather-refresh::before { content: ''; position: absolute; width: 42px; height: 42px; }
+.weather-refresh svg { width: 15px; height: 15px; }
+.weather-reading { display: flex; align-items: center; gap: 13px; margin-top: auto; }
+.weather-icon { width: 43px; height: 43px; stroke-width: 2.1; }
+.weather-temperature { font: 300 48px/1.1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -2px; }
+.weather-temperature small { font-size: 21px; letter-spacing: 0; }
+.weather-condition { font-size: 14px; line-height: 1.2; margin-top: 6px; }
+.weather-extra { font-size: 11px; margin-top: 6px; line-height: 1.2; }
+.weather-bottom { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; font-size: 9px; line-height: 1.2; margin-top: auto; padding-top: 9px; }
+.weather-tile[data-state="error"] .weather-temperature { opacity: .5; }
+.weather-tile[data-state="stale"] .weather-bottom { color: #ffdfa0; }
+@media (max-width: 1049px) {
+  .hub-panel { flex-basis: calc(100vw - var(--edge) * 2); width: calc(100vw - var(--edge) * 2); }
+  .panorama { gap: var(--edge); scroll-snap-type: x mandatory; }
+  .profile-monogram { display: none; }
+  .wordmark { gap: 0; }
+  .site-footer .footer-alias, .site-footer a[href="#quem-sou"] { display: none; }
+  .pivot-inner { gap: 22px; }
+  .pivot-inner > a { font-size: 15px; }
+}
+@media (max-width: 450px) {
+  body { --header-height: clamp(70px, 15dvh, 115px); --nav-height: 46px; --footer-height: 27px; }
+  .site-header { gap: 13px; }
+  .theme-trigger { width: 31px; height: 31px; }
+  .panel-heading > h2, .panel-heading h2 { font-size: 27px; }
+  .panel-page > p, .reading-block { font-size: 14px; line-height: 1.55; }
+  .panel-page[data-layout="reading"] { gap: 13px; }
+  .panel-page .now-tile { padding: 12px; }
+  .panel-page .research-description { display: none; }
+  .panel-page .now-tile strong { font-size: 26px; }
+  .panel-page .tile-kicker { font-size: 10px; flex-direction: column; align-items: start; gap: 4px; }
+  .panel-page .research-tile .tile-bottom { font-size: 9px; }
+  .academic-card, .skill-card { padding: 13px; gap: 10px; }
+  .academic-card h3, .skill-card h3 { font-size: 22px; }
+  .academic-card p, .skill-card p { font-size: 12px; -webkit-line-clamp: 2; }
+  .weather-reading { gap: 6px; }
+  .weather-temperature { font-size: 39px; }
+  .weather-temperature small { font-size: 16px; }
+  .weather-icon { width: 30px; height: 30px; }
+  .weather-condition { font-size: 12px; }
+  .weather-heading { font-size: 13px; }
+  .weather-extra { display: none; }
+  .weather-bottom { font-size: 8px; }
+  .theme-dialog, .project-dialog { padding: 18px; }
+}
+@media (max-height: 560px) {
+  body { --header-height: 64px; --nav-height: 42px; --footer-height: 22px; }
+  .profile-monogram { display: none; }
+  .wordmark .brand-heading { font-size: 46px; }
+  .site-header { padding-block: 5px; }
+  .panel-heading { padding-bottom: 8px; }
+  .panel-heading h2 { font-size: 25px; }
+  .panel-heading .section-heading p { display: none; }
+  .panel-heading .filters { margin-top: 7px; }
+  .panel-heading .filters button { min-height: 29px; }
+  .hub-panel { grid-template-rows: auto minmax(0,1fr) 32px; }
+  .fit-controls { padding-top: 2px; }
+  .fit-controls .icon-button { width: 25px; height: 25px; }
+  .panel-page[data-layout="reading"] { gap: 11px; }
+  .panel-page .now-tile { padding: 10px 12px; }
+  .panel-page .now-tile strong { font-size: 24px; }
+  .panel-page .tile-kicker { margin-bottom: 6px; }
+  .panel-page .research-description, .panel-page .current-dot { display: none !important; }
+  .panel-page .tile-bottom { padding-top: 8px; font-size: 10px; }
+  .panel-page .now-tile > svg:not(.research-art) { width: 28px; height: 28px; margin-bottom: 8px; }
+  .panel-page .mandarin-glyph { font-size: 28px; margin-bottom: 10px; }
+  .academic-card, .skill-card { padding: 12px; gap: 8px; }
+  .academic-card h3, .skill-card h3 { font-size: 23px; }
+  .academic-card p, .skill-card p { -webkit-line-clamp: 2; }
+  .weather-reading { position: absolute; right: 13px; top: 38px; margin: 0; }
+  .weather-heading { padding-right: 1px; }
+  .weather-temperature { font-size: 34px; }
+  .weather-temperature small { font-size: 16px; }
+  .weather-icon { width: 29px; height: 29px; }
+  .weather-condition { margin-top: 16px; max-width: 48%; font-size: 12px; }
+  .weather-extra { display: none; }
+  .weather-bottom { font-size: 8px; }
+  .dialog-heading { margin-bottom: 12px; }
+  .theme-dialog, .project-dialog { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .panel-track { scroll-behavior: auto; } .brand-label { will-change: auto; } }
+@media (max-height: 380px) {
+  body { --header-height: 48px; --nav-height: 38px; --footer-height: 20px; }
+  .wordmark .brand-heading { font-size: 34px; }
+  .theme-trigger { width: 28px; height: 28px; }
+  .hub-panel { grid-template-rows: auto minmax(0,1fr) 28px; }
+  .panel-heading h2 { font-size: 23px; }
+  .panel-heading .filters { margin-top: 3px; }
+  .panel-heading .filters button { min-height: 25px; font-size: 11px; }
+  .panel-heading { padding-bottom: 5px; }
+  .panel-page .cover-heading, .panel-page .project:first-child .cover-heading { font-size: 22px; right: 45px; }
+  .academic-card p, .skill-card p { display: none; }
+  .academic-card h3, .skill-card h3 { font-size: 22px; }
+  .academic-card, .skill-card { padding: 11px 13px; gap: 7px; }
+  .panel-page .research-tile strong { font-size: 23px; }
+  .panel-page .tile-kicker { margin-bottom: 3px; }
+  .panel-page .research-tile .tile-bottom { padding-top: 5px; }
+  .weather-bottom { position: absolute; bottom: 8px; left: 12px; right: 12px; padding: 0; }
+  .weather-condition { position: absolute; top: 40px; left: 12px; margin: 0; width: 50%; }
+  .weather-reading { top: 30px; }
+  .weather-temperature { font-size: 30px; }
+  .weather-icon { width: 25px; height: 25px; }
+  .theme-dialog, .project-dialog { padding: 12px 16px; }
+  .dialog-heading { margin-bottom: 8px; }
+}
+@media print {
+  html, body { height: auto; overflow: visible; }
+  .weather-scene, .fit-controls { display: none !important; }
+  body::before { content: 'Currículo original: cylindratis.github.io/sobre/assets/docs/curriculo-guilherme-v-borges.pdf'; display: block; color: #000; font-size: 11pt; }
+  .panorama { display: block; }
+  .hub-panel, .panel-track, .panel-page { display: block !important; height: auto !important; width: 100% !important; overflow: visible; }
+  .panel-page[inert] { visibility: visible; }
+}
