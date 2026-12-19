@@ -36,25 +36,31 @@ Para adicionar um projeto, duplique um `article.project`, edite texto e links e 
 ## Temas e modularidade
 
 - `sobre/index.html`: estrutura semântica e conteúdo.
-- `sobre/assets/css/site.css`: layout, componentes, responsividade e impressão.
+- `sobre/assets/css/panorama.css`: layout panorâmico, componentes, responsividade e impressão.
 - `sobre/assets/css/themes/metro.css`: contrato de tokens e variantes Metro escura e clara.
 - `sobre/assets/js/themes.js`: registro de temas.
-- `sobre/assets/js/site.js`: filtros, navegação, aparência, impressão e cópia de e-mail.
+- `sobre/assets/js/panorama.js`: panorama, filtros, detalhes dos projetos, aparência, impressão e cópia de e-mail.
 
 Para adicionar uma família de tema:
 
 1. Crie `assets/css/themes/nome-do-tema.css`.
 2. Declare os tokens no seletor `[data-theme="nome-do-tema"]`.
 3. Carregue o CSS no `<head>`.
-4. Registre `id`, `name`, `swatch` e `browserColor` em `themes.js`.
+4. Registre `id`, `name`, `mode` (`dark` ou `light`), `swatch` e `browserColor` em `themes.js`.
 O script de inicialização consulta o registro automaticamente para restaurar a aparência antes de renderizar a página.
 
 O contrato inclui cores de fundo, texto, borda e destaque; cores dos tiles e capas; famílias e pesos tipográficos; raios de borda, sombra e duração das transições. Temas futuros podem complementar esses tokens com regras de componentes em seu próprio arquivo. Não duplique o conteúdo para criar um tema.
 
-A preferência de aparência fica somente no `localStorage`, na chave `cylindratis.theme`. Se o armazenamento estiver bloqueado, a troca continua funcionando na página atual.
+A tipografia usa Segoe UI quando instalada e a fonte aberta [Selawik, da Microsoft](https://github.com/microsoft/Selawik), nos demais aparelhos. Os três pesos WOFF2 oficiais ficam em `assets/fonts/`, junto à licença SIL OFL 1.1. Os arquivos da fonte não foram modificados.
+
+A preferência de aparência fica somente no `localStorage`, nas chaves `cylindratis.theme` e `cylindratis.accent`. As seis cores de destaque têm valores distintos para fundos claros e escuros. Se o armazenamento estiver bloqueado, a troca continua funcionando na página atual.
 
 ## Comportamento
 
-Filtros por categoria, detalhes expansíveis, destaque da seção atual, diálogo de aparência acessível por teclado, cópia de e-mail com tratamento de falha, impressão do perfil e respeito à preferência de movimento reduzido. Links externos abrem uma nova aba com `noopener noreferrer`.
+O visual Metro foi revisto a partir da referência indicada pelo usuário, [bomberfish.ca](https://bomberfish.ca/): título grande, painéis horizontais no desktop, tiles em tons azulados e fluxo vertical no celular. A composição é própria e usa os conteúdos de Guilherme, sem incorporar os feeds, dados pessoais ou a identidade do autor da referência.
+
+Em telas com pelo menos 1050px de largura e 650px de altura, o conteúdo forma um panorama horizontal. Cada painel pode rolar verticalmente; a roda do mouse move o panorama quando o painel não tem mais conteúdo naquela direção. Os botões anterior/próximo e os links da barra inferior também navegam entre seções. Em telas menores ou baixas, o conteúdo fica em fluxo vertical.
+
+Filtros por categoria, detalhes dos projetos em diálogo com retorno de foco, destaque da seção atual, aparência e cores acessíveis por teclado, cópia de e-mail com tratamento de falha, impressão do perfil e respeito à preferência de movimento reduzido. Links externos abrem uma nova aba com `noopener noreferrer`.
 
 Os projetos permanecem visíveis e todos os links essenciais funcionam sem JavaScript. Os controles que dependem de scripts ficam ocultos nesse caso.

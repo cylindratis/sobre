@@ -1,55 +1,86 @@
-/* Theme contract: every visual token is defined here. Keep content/layout in site.css. */
+/* Visual theme contract. Layout and interactions live outside this file.
+   Selawik by Microsoft, SIL OFL 1.1. License is bundled in assets/fonts/. */
+@font-face {
+  font-family: 'Selawik';
+  src: url('../../fonts/selawkl.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Selawik';
+  src: url('../../fonts/selawk.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Selawik';
+  src: url('../../fonts/selawksb.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
 :root,
 [data-theme="metro-dark"] {
   color-scheme: dark;
-  --page-bg: #000000;
-  --panel-bg: #101010;
-  --panel-hover: #191919;
-  --text: #ffffff;
-  --muted: #b8b8b8;
-  --subtle: #929292;
-  --line: #333333;
-  --accent: #53b8ff;
-  --accent-strong: #0078d4;
-  --accent-surface: #002b4a;
-  --positive: #8dd5bd;
-  --focus: #ffdf6b;
-  --tile-projects: #c54020;
-  --tile-university: #0067b8;
-  --tile-journey: #00796b;
-  --tile-text: #ffffff;
-  --cover-eos: #004a43;
-  --cover-lockers: #71347b;
-  --cover-energy: #b5381b;
-  --cover-panel: #633284;
-  --cover-elements: #00645b;
-  --cover-fce: #005b98;
-  --cover-editorial: #8b2939;
-  --degree-bg: #0067b8;
-  --contact-bg: #0067b8;
-  --contact-text: #ffffff;
-  --font-body: "Segoe UI Variable", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Segoe UI Light", "Segoe UI Variable", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --page-bg: #23283b;
+  --wallpaper: radial-gradient(ellipse at 24% 0%, #535a734d, transparent 55%), radial-gradient(ellipse at 85% 60%, #182e4738, transparent 60%), linear-gradient(145deg, #2d3348, #222638 75%);
+  --panel-bg: #2e354b;
+  --panel-hover: #ffffff14;
+  --text: #f5f6fc;
+  --muted: #d1d5e2;
+  --subtle: #a5acc2;
+  --line: #a9b7df38;
+  --accent: #7cb8ff;
+  --accent-strong: #2567b7;
+  --positive: #b7e1cc;
+  --focus: #ffde80;
+  --tile-bg: #536fa847;
+  --tile-hover: #6687c360;
+  --tile-border: #c0d1ff2e;
+  --inset-bg: #10172555;
+  --appbar-bg: #23283bf2;
+  --dialog-bg: #293249f5;
+  --research-bg: #345b71d9;
+  --university-bg: #344f85df;
+  --mandarin-bg: #654775db;
+  --github-bg: #296147dc;
+  --linkedin-bg: #34528fe8;
+  --cover-eos: #246158;
+  --cover-lockers: #72446f;
+  --cover-energy: #8a4e32;
+  --cover-panel: #525585;
+  --cover-elements: #426d68;
+  --cover-fce: #3e5c81;
+  --cover-editorial: #743d64;
+  --font-body: "Segoe UI Variable", "Segoe UI", "Selawik", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Light", "Segoe UI Variable", "Segoe UI", "Selawik", "Helvetica Neue", Arial, sans-serif;
   --display-weight: 300;
-  --heading-weight: 350;
-  --body-weight: 400;
+  --body-weight: 450;
   --control-radius: 0px;
   --card-radius: 0px;
-  --panel-shadow: none;
-  --motion-duration: 180ms;
+  --panel-shadow: 0 18px 80px #0005;
+  --motion-duration: 160ms;
 }
 
 [data-theme="metro-light"] {
   color-scheme: light;
-  --page-bg: #ffffff;
-  --panel-bg: #f3f3f3;
-  --panel-hover: #e8e8e8;
-  --text: #111111;
-  --muted: #505050;
-  --subtle: #616161;
-  --line: #d0d0d0;
-  --accent: #0067b8;
-  --accent-surface: #e1f0fc;
-  --positive: #006748;
-  --focus: #7a3200;
+  --page-bg: #edf1fa;
+  --wallpaper: radial-gradient(ellipse at 20% 0%, #d1dcef, transparent 60%), linear-gradient(140deg, #eef2fa, #e2e8f4);
+  --panel-bg: #e1e7f2;
+  --panel-hover: #0000000c;
+  --text: #202b44;
+  --muted: #3f4c65;
+  --subtle: #5c6983;
+  --line: #7285b04d;
+  --accent: #005da8;
+  --positive: #196142;
+  --focus: #744000;
+  --tile-bg: #91abd538;
+  --tile-hover: #6c8ec84d;
+  --tile-border: #5f79a64d;
+  --inset-bg: #ffffff80;
+  --appbar-bg: #edf1faf2;
+  --dialog-bg: #edf1faf5;
 }
